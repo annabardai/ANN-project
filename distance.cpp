@@ -3,6 +3,7 @@
 #include <cmath>
 using namespace std;
 
+namespace distance{
 double distance(const vector<double>& a, const vector<double>& b, int dimension) {
     if (a.size() != b.size()) {
         cerr << "Error: Vectors must be of the same length." << endl;
@@ -21,3 +22,4 @@ double distance(const vector<double>& a, const vector<double>& b, int dimension)
     double result = pow(sum, 1.0 / dimension); // nth root
     return result;
 }
+} // namespace distance

@@ -9,10 +9,17 @@ namespace mnist_read {
 
 class MNISTData {
     public:
+        MNISTData(){
+            
+        };
+        ~MNISTData(){
+            
+        };
         int magic_number;
         int no_of_items;
         int no_of_rows;
         int no_of_columns;
+
         void add_pixel(int j, unsigned char pixel) {
             images[j].push_back(pixel);
         }
