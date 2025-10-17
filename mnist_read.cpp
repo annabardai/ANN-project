@@ -30,7 +30,7 @@ MNISTData mnistread(const std::string& filePath) {
     std::ifstream input(filePath, std::ios::binary);
     if (!input) {
         std::cerr << "Unable to open file" << std::endl;
-        return;
+        return MNISTData();
     }
     char byte;
     int offset = 0;
@@ -44,7 +44,7 @@ MNISTData mnistread(const std::string& filePath) {
         offset++;
         i++;
         if (offset <= 16 && i == 4) {
-            int value = (buffer[0] << 24) | (buffer[1] << 16) | (buffer[2] << 8) | (buffer[3]); //big endian to integer
+            int value = ( (unsigned char) buffer[0] << 24) | ( (unsigned char)buffer[1] << 16) | ( (unsigned char)buffer[2] << 8) | ( (unsigned char) buffer[3]); //big endian to integer
             
             i = 0; // Reset for next integer
             if (offset == 4) {
