@@ -1,7 +1,11 @@
 #include <iostream>
 #include <vector>
 #include <fstream>
+#include <string>
 using namespace std;
+
+
+namespace mnist_read {
 
 class MNISTData {
     public:
@@ -21,12 +25,12 @@ class MNISTData {
     
     };
 
-int main() {
+MNISTData mnistread(const std::string& filePath) {
     MNISTData mnist;
-    std::ifstream input("input.dat", std::ios::binary);
+    std::ifstream input(filePath, std::ios::binary);
     if (!input) {
         std::cerr << "Unable to open file" << std::endl;
-        return 1;
+        return;
     }
     char byte;
     int offset = 0;
@@ -40,7 +44,7 @@ int main() {
         offset++;
         i++;
         if (offset <= 16 && i == 4) {
-            int value = (buffer[0] << 24) | (buffer[1] << 16) | (buffer[2] << 8) | (buffer[3]);
+            int value = (buffer[0] << 24) | (buffer[1] << 16) | (buffer[2] << 8) | (buffer[3]); //big endian to integer
             
             i = 0; // Reset for next integer
             if (offset == 4) {
@@ -57,7 +61,7 @@ int main() {
                 std::cout << "Number of Columns: " << mnist.no_of_columns << std::endl;
             }
         }
-        if (offset > 16 && i == 784) {
+        if (offset > 16 && i == 784) { // reading images pixel, move to next image
             if (!initialized_images) {
                 mnist.initialize_images();
                 initialized_images = true;
@@ -68,7 +72,7 @@ int main() {
             j++; //next row
             
         }
-        else if (offset > 16) {
+        else if (offset > 16) { // reading images' pixels
             if (!initialized_images) {
                 mnist.initialize_images();
                 initialized_images = true;
@@ -78,5 +82,6 @@ int main() {
         }
 
     }
-    return 0;
+    return mnist;
+}
 }
