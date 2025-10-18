@@ -5,7 +5,6 @@
 using namespace std;
 
 
-namespace mnist_read {
 
 class MNISTData {
     public:
@@ -90,5 +89,4 @@ MNISTData mnistread(const std::string& filePath) {
 
     }
     return mnist;
-}
 }

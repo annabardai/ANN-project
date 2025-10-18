@@ -1,9 +1,11 @@
 #include <iostream>
 #include "mnist_read.h"
 #include <string>
-
+#include "lsh.h"
 int main( ){
-    mnist_read::MNISTData mnist;
-    mnist = mnist_read::mnistread("input.dat");
+    MNISTData mnist;
+    mnist = mnistread("input.dat");
+    lsh lsh_instance(784, 4.0, 5, 10, 42);
+    lsh_instance.printparameters();
     return 0;
 }

@@ -1,6 +1,6 @@
 #include <string>
 #include <vector>
-namespace mnist_read {
+
 
     class MNISTData {
         public:
@@ -18,4 +18,3 @@ namespace mnist_read {
             std::vector<unsigned char> labels;
     };
     MNISTData mnistread(const std::string& filePath);
-}
