@@ -10,11 +10,11 @@ public:
     lsh(int dim, float w, int k, int l, int rseed);
     ~lsh();
     
-    int hash(const vector<unsigned char>& point);
+    int hash(const vector<unsigned char>& point, int hash_function, int table_index);
     void printparameters();
 private:
-    vector<float> v;
-    float t; // random offset
+    vector<vector<vector<float>>> v;
+    vector<vector<float>> t; // random offset
     int dimensions;
     float w; // bucket width
     int k; // number of hash functions per table
