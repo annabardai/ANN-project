@@ -9,10 +9,10 @@ lsh::lsh(int dim, float w_val, int k_val, int l_val, int rseed_val)
       generator(rseed_val) {   // Initialize generator with seed
     
     // Initialize random vector v
-    v.resize(k);
-    for (int i = 0; i < k; i++) {
-        v[i].resize(l);
-        for (int j = 0; j < l; j++) {
+    v.resize(l);
+    for (int i = 0; i < l; i++) {
+        v[i].resize(k);
+        for (int j = 0; j < k; j++) {
             v[i][j].resize(dimensions);
             for (int d = 0; d < dimensions; d++) {
                 v[i][j][d] = distribution(generator);
@@ -20,10 +20,10 @@ lsh::lsh(int dim, float w_val, int k_val, int l_val, int rseed_val)
         }
     }
     // Initialize random offset t
-    t.resize(k);
-    for (int i = 0; i < k; i++) {
-        t[i].resize(l);
-        for (int j = 0; j < l; j++) {
+    t.resize(l);
+    for (int i = 0; i < l; i++) {
+        t[i].resize(k);
+        for (int j = 0; j < k; j++) {
             
             t[i][j] = uniform(generator);
             
@@ -52,7 +52,19 @@ void lsh::printparameters(){
 int lsh::hash(const vector<unsigned char>& point, int hash_function, int table_index) {
     float dot_product = 0.0;
     for (int i = 0; i < this->dimensions; i++) {
-        dot_product += point[i] * this->v[hash_function][table_index][i];
+        dot_product += point[i] * this->v[table_index][hash_function][i];
     }
-    return floor((dot_product + this->t[hash_function][table_index]) / this->w);
+    return floor((dot_product + this->t[table_index][hash_function]) / this->w);
+}
+
+int lsh::gp_hash(const vector<unsigned char>& point, int table_index, int n) {
+    int hash_value = 0;
+    for (int i = 0; i < this->k; i++) {
+        int h = this->hash(point, table_index, i);
+        hash_value += h*pow(i,10); // Combine using a hash function
+    }
+    long int M = pow(2,32)-5;
+    hash_value = hash_value % M; // Large prime to reduce size
+    hash_value = hash_value % n/w;; // Final modulo to fit into table size
+    return hash_value;
 }

@@ -9,7 +9,7 @@ class lsh {
 public:
     lsh(int dim, float w, int k, int l, int rseed);
     ~lsh();
-    
+    int gp_hash(const vector<unsigned char>& point, int table_index, int n);
     int hash(const vector<unsigned char>& point, int hash_function, int table_index);
     void printparameters();
 private:
