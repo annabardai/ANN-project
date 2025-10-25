@@ -15,6 +15,5 @@
 
         private:
             std::vector<std::vector<unsigned char>> images;
-            std::vector<unsigned char> labels;
     };
     MNISTData mnistread(const std::string& filePath);
