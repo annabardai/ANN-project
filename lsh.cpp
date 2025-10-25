@@ -28,7 +28,16 @@ lsh::lsh(int dim, float w_val, int k_val, int l_val, int rseed_val)
             t[i][j] = uniform(generator);
             
         }
-    }    
+    }
+    //initialize r coefficients
+   r.resize(l);
+   uniform_int_distribution<unsigned int> r_dist(1, M - 1);
+    for (int i = 0; i < l; ++i) {
+        r[i].resize(k);
+        for (int j = 0; j < k; ++j) {
+            r[i][j] = r_dist(generator);
+        }
+    }
     // Initialize hash tables
     hash_tables.resize(l);
     
@@ -58,13 +67,16 @@ int lsh::hash(const vector<unsigned char>& point, int hash_function, int table_i
 }
 
 int lsh::gp_hash(const vector<unsigned char>& point, int table_index, int n) {
-    int hash_value = 0;
+    // g(p) = (Σ r_i * h_i(p)) mod M
+    // Combine k hash functions into one g
+
+    unsigned int hash_value = 0;
     for (int i = 0; i < this->k; i++) {
-        int h = this->hash(point, table_index, i);
-        hash_value += h*pow(i,10); // Combine using a hash function
+        unsigned int h = static_cast<unsigned int>(this->hash(point, i, table_index));
+        // Multiply by the random coefficient and take modulo M to avoid overflow
+        unsigned int term = (static_cast<unsigned long long>(this->r[table_index][i]) * h) % M;
+
+        hash_value = (hash_value + term) % M;
     }
-    long int M = pow(2,32)-5;
-    hash_value = hash_value % M; // Large prime to reduce size
-    hash_value = hash_value % n/w;; // Final modulo to fit into table size
-    return hash_value;
+    return hash_value % (n / w);
 }
