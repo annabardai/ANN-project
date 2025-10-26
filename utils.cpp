@@ -48,13 +48,20 @@ float compute_approximation_factor(double approx_dist, double true_dist) {
     return (true_dist == 0.0) ? 1.0f : static_cast<float>(approx_dist / true_dist);
 }
 
-double get_distance(const vector<unsigned char>& a, const vector<unsigned char>& b) {
-    // Convert the vectors to doubles
-    vector<double> a_double(a.begin(), a.end());
-    vector<double> b_double(b.begin(), b.end());
+// double get_distance(const vector<unsigned char>& a, const vector<unsigned char>& b) {
+//     // Convert the vectors to doubles
+//     vector<double> a_double(a.begin(), a.end());
+//     vector<double> b_double(b.begin(), b.end());
 
-    // Call the distance function with order = 2 (Euclidean)
-    return distance::distance(a_double, b_double, 2);
+//     // Call the distance function with order = 2 (Euclidean)
+//     return distance::distance(a_double, b_double, 2);
+// }
+
+template<typename T>
+double get_distance(const vector<T>& query, const vector<T>& point) {
+    vector<double> q_double(query.begin(), query.end());
+    vector<double> p_double(point.begin(), point.end());
+    return distance::distance(q_double, p_double, 2);
 }
 
 float compute_recall(const vector<int>& approximate, const vector<int>& true_neighbors) {
@@ -74,11 +81,10 @@ float compute_recall(const vector<int>& approximate, const vector<int>& true_nei
     return static_cast<float>(correct) / true_neighbors.size(); // fraction correct
 }
 
-
-void write_output(const string& filename,
-                  const Config& config,
-                  const vector<vector<unsigned char>>& queries,
-                  const vector<vector<unsigned char>>& dataset,
+template<typename T>
+void write_output(const string& filename, const Config& config,
+                  const vector<vector<T>>& queries,
+                  const vector<vector<T>>& dataset,
                   const vector<vector<int>>& approx_results,
                   const vector<vector<int>>& true_results,
                   const vector<vector<int>>& range_results,
