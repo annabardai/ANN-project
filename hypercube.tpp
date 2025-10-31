@@ -79,6 +79,36 @@ unsigned long Hypercube<T>::compute_visited_size() const {
     return size;
 }
 
+// Generate vertices at specific Hamming distance
+template<typename T>
+void Hypercube<T>::generate_vertices_at_distance(unsigned long base_vertex, int distance, int k_bits,
+                                   std::vector<unsigned long>& probe_order,
+                                   std::vector<bool>& visited) {
+    if (distance == 0 || distance > k_bits) return;
+
+    std::vector<int> bit_positions(distance);
+    for (int i = 0; i < distance; ++i) bit_positions[i] = i;
+
+    while (true) {
+        unsigned long vertex = base_vertex;
+        for (int pos : bit_positions) vertex ^= (1UL << pos);
+        
+        if (vertex < visited.size() && !visited[vertex]) {
+            visited[vertex] = true;
+            probe_order.push_back(vertex);
+        } else if (vertex >= visited.size()) {
+            probe_order.push_back(vertex);
+        }
+
+        int i = distance - 1;
+        while (i >= 0 && bit_positions[i] == k_bits - distance + i) --i;
+        if (i < 0) break;
+        
+        ++bit_positions[i];
+        for (int j = i + 1; j < distance; ++j) bit_positions[j] = bit_positions[j - 1] + 1;
+    }
+}
+
 // Candidate collection
 template<typename T>
 std::vector<int> Hypercube<T>::collect_candidates(const std::vector<unsigned long>& probe_sequence) const {
