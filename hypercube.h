@@ -1,16 +1,6 @@
 #ifndef HYPERCUBE_H
 #define HYPERCUBE_H
 
-// Hypercube
-// Hypercube projects data onto a k'-dimensional binary hypercube.
-// Each dimension corresponds to a hash function that maps to {0,1}.
-// At query time, it probes nearby vertices by flipping bits.
-//
-// - k' (kproj): dimensionality of hypercube (2^k' vertices total)
-// - M: maximum candidates to check (limits search scope)
-// - probes: number of vertices to probe (balances recall vs speed)
-// - w: bucket width for hash functions
-
 #include <vector>
 #include <unordered_map>
 #include <unordered_set>
@@ -24,55 +14,69 @@ template<typename T>
 class Hypercube {
 private:
     std::vector<std::vector<T>> all_p;  // All input points
-    int number_of_points;                        // Number of points
-    int dimensions;                      // Dimensionality
+    int number_of_points;                // Number of points
+    int dimensions;                      // Dimensionality of each point
     
-    // Hypercube parameters
     int k;        // Number of hash functions (dimension of hypercube)
-    int m;        // Max number of candidate points to check
+    int m;        // Maximum number of candidate points to check
     int n;        // Number of nearest neighbors to return
-    int probes;   // Max number of hypercube vertices to probe
-    double w;     // window width
+    int probes;   // Maximum number of hypercube vertices to probe
+    double w;     // Window width for hash functions
     int r;        // Range search radius
     
-    // Hash function parameters
-    std::vector<std::vector<double>> hash_v_vectors;  // k random Gaussian vectors
-    std::vector<double> hash_t_values;                // k random offsets
+    std::vector<std::vector<double>> hash_v_vectors; // k random Gaussian vectors for hash functions
+    std::vector<double> hash_t_values;               // k random offsets for hash functions
     
-    // f_i values for each point: f[point_idx][hash_idx] IN {0,1}
-    std::vector<std::vector<int>> f;
+    std::vector<std::vector<int>> f; // Hash outputs for all points mapped to {0,1}
+    std::vector<int> fq;              // Hash outputs for query point mapped to {0,1}
     
-    // f_i values for query point
-    std::vector<int> fq;
+    std::unordered_map<int, int> map_h_to_binary; // Maps hash function values to {0,1}
+    std::unordered_map<unsigned long, std::vector<int>> vertex_to_points; // Maps vertex IDs to points
     
-    // Mapping from h_i values to {0,1} 
-    std::unordered_map<int, int> map_h_to_binary;
+    std::mt19937 rng; // Random number generator
     
-    // map vertex_id -> list of point indices at that vertex
-    std::unordered_map<unsigned long, std::vector<int>> vertex_to_points;
-    
-    std::mt19937 rng;
-    
-    // Helper functions
+    // Maps a hash value to 0 or 1 consistently
     int check_h10(int h);
+
+    // Computes hash values for all points or a single query point
     void hash_table(int w, int n, int k, const std::vector<T>* q);
+
+    // Converts a vector of binary hash outputs to a single vertex ID
     unsigned long compute_vertex_id(const std::vector<int>& f_values);
+
+    // Computes the size of the visited vector (2^min(k, 20))
+    unsigned long compute_visited_size() const;
+
+    // Collects up to M unique candidate points from a sequence of vertices
+    std::vector<int> collect_candidates(const std::vector<unsigned long>& probe_sequence) const;
+
+    // Generates the sequence of vertices to probe for a given query vertex
     std::vector<unsigned long> gen_prob_seq(unsigned long query_vertex);
+
+    // Prepares candidate points and indices for any search
+    std::vector<std::vector<double>> prepare_candidates(const std::vector<T>& q,
+                                                        std::vector<int>& candidate_indices);
     
 public:
-    // Constructor
-    Hypercube(const std::vector<std::vector<T>>& all_points,
-              int n1, int m1, int dimensions1, int k1, 
-              double w1, int r1, int probes1, int seed);
-    
-    // Query methods
+    // Constructs the Hypercube with dataset and parameters
+    explicit Hypercube(const std::vector<std::vector<T>>& all_points,
+                       int n1, int m1, int dimensions1, int k1, 
+                       double w1, int r1, int probes1, int seed);
+
+    // Returns the n nearest neighbors to query point q
     std::vector<search::point_distance> n_nearest_neighbors(const std::vector<T>& q);
+
+    // Returns all points within radius r_param of query point q
     std::vector<search::point_distance> range_search(const std::vector<T>& q, int r_param = -1);
 };
 
+// Generates all vertices at a specific Hamming distance from a base vertex
+void generate_vertices_at_distance(unsigned long base_vertex, int distance, int k_bits,
+                                   std::vector<unsigned long>& probe_order,
+                                   std::vector<bool>& visited);
+
 } // namespace hypercube
 
-// Include template implementation
 #include "hypercube_template.tpp"
 
 #endif // HYPERCUBE_H
