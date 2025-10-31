@@ -15,6 +15,7 @@
 #include <random>
 #include <iostream>
 #include <string>
+#include <set>
 #include "distance.h"
 #include "lsh_utils.h"
 
@@ -33,7 +34,12 @@ public:
     void index(const vector<vector<T>>& data);
     vector<int> query_knn(const vector<T>& query, int N);
     vector<int> range_search(const vector<T>& query, float R);
-    vector<int> brute_force_knn(const vector<T>& query, int N);
+    std::vector<std::pair<double, int>> compute_candidate_distances(
+        const std::vector<T>& query,
+        const std::set<int>& candidates
+    );
+    std::vector<int> brute_force_knn(const std::vector<T>& query, int N);
+
 private:
     vector<vector<vector<float>>> v; // random vectors for h
     vector<vector<float>> t; // random offset
@@ -50,11 +56,12 @@ private:
     // Using pair to store both index and ID for querying trick
     vector<unordered_map<long, vector<pair<int, long>>>> hash_tables;
     vector<vector<T>> dataset;
-    
+
     // Random number generators
     normal_distribution<double> normal_dist;
     uniform_real_distribution<double> uniform_dist;
     mt19937 generator;
+
     unsigned int M = 4294967295;
 };
 
