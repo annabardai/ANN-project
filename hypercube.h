@@ -56,7 +56,9 @@ private:
     // Prepares candidate points and indices for any search
     std::vector<std::vector<double>> prepare_candidates(const std::vector<T>& q,
                                                         std::vector<int>& candidate_indices);
-    
+    void generate_vertices_at_distance(unsigned long base_vertex, int distance, int k_bits,
+                                   std::vector<unsigned long>& probe_order,
+                                   std::vector<bool>& visited);
 public:
     // Constructs the Hypercube with dataset and parameters
     explicit Hypercube(const std::vector<std::vector<T>>& all_points,
@@ -71,9 +73,7 @@ public:
 };
 
 // Generates all vertices at a specific Hamming distance from a base vertex
-void generate_vertices_at_distance(unsigned long base_vertex, int distance, int k_bits,
-                                   std::vector<unsigned long>& probe_order,
-                                   std::vector<bool>& visited);
+
 
 } // namespace hypercube
 
