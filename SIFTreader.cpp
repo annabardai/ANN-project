@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <cstring>
+#include <cmath>
 using namespace std;
 
 void SIFTData::initialize_vectors() {
@@ -18,7 +19,7 @@ SIFTData siftread(const std::string& filePath) {
 
     // Check if file exists
     if (!input) {
-        std::cerr << "Unable to open file" << std::endl;
+        std::cout << "Unable to open file" << std::endl;
         return SIFTData();
     }
 
@@ -78,6 +79,19 @@ SIFTData siftread(const std::string& filePath) {
 
             // When we reach 1 int + 128 floats -> next vector
             if (i == 129) {
+                // Normalize the vector to unit length
+                float magnitude = 0.0f;
+                for (const auto& coord : sift.vectors[j]) {
+                    magnitude += coord * coord;
+                }
+                magnitude = std::sqrt(magnitude);
+
+                if (magnitude > 0) {
+                    for (auto& coord : sift.vectors[j]) {
+                        coord /= magnitude;
+                    }
+                }
+
                 i = 0;   // reset index inside vector
                 j++;     // move to next vector
             }
