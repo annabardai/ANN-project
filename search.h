@@ -25,8 +25,4 @@ namespace search {
     );
 }
 
-<<<<<<< HEAD
 #endif // SEARCH_H
-=======
-#endif // SEARCH_H
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981

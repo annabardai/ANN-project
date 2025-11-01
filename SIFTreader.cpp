@@ -99,8 +99,4 @@ SIFTData siftread(const std::string& filePath) {
     }
 
     return sift;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981

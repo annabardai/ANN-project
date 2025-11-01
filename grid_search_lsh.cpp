@@ -10,10 +10,6 @@
 
 using namespace std;
 using namespace std::chrono;
-<<<<<<< HEAD
-=======
-using namespace common_utils;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
 
 struct GridSearchResult {
     int k;
@@ -98,17 +94,10 @@ void run_grid_search_mnist(const string& train_file, const string& test_file,
                 }
 
                 // Calculate averages
-<<<<<<< HEAD
                 float avg_recall = common_utils::compute_avg_recall(recalls);
                 float avg_af = common_utils::compute_avg_af(afs);
                 double avg_query_time_ms = common_utils::compute_avg_query_time_ms(total_query_time, num_queries);
                 float qps = common_utils::compute_qps(num_queries, total_query_time);
-=======
-                float avg_recall = compute_avg_recall(recalls);
-                float avg_af = compute_avg_af(afs);
-                double avg_query_time_ms = compute_avg_query_time_ms(total_query_time, num_queries);
-                float qps = compute_qps(num_queries, total_query_time);
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
 
                 cout << "  Results: Recall=" << fixed << setprecision(4) << avg_recall
                      << ", AF=" << avg_af
@@ -143,15 +132,9 @@ void run_grid_search_mnist(const string& train_file, const string& test_file,
 
     // Print top 10 results
     cout << "\nTop 10 parameter combinations (by recall):" << endl;
-<<<<<<< HEAD
     common_utils::print_separator(80, '-');
     cout << "Rank | k  | l  |   w   | Recall |  AF   |  QPS  | Q.Time(ms)" << endl;
     common_utils::print_separator(80, '-');
-=======
-    print_separator(80, '-');
-    cout << "Rank | k  | l  |   w   | Recall |  AF   |  QPS  | Q.Time(ms)" << endl;
-    print_separator(80, '-');
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     for (int i = 0; i < min(10, (int)results.size()); i++) {
         const auto& r = results[i];
         cout << setw(4) << (i+1) << " | "
@@ -163,11 +146,7 @@ void run_grid_search_mnist(const string& train_file, const string& test_file,
              << setw(5) << setprecision(0) << r.qps << " | "
              << setw(9) << setprecision(3) << r.avg_query_time_ms << endl;
     }
-<<<<<<< HEAD
     common_utils::print_separator(80, '-');
-=======
-    print_separator(80, '-');
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
 }
 
 void run_grid_search_sift(const string& train_file, const string& test_file,
@@ -242,17 +221,10 @@ void run_grid_search_sift(const string& train_file, const string& test_file,
                 }
 
                 // Calculate averages
-<<<<<<< HEAD
                 float avg_recall = common_utils::compute_avg_recall(recalls);
                 float avg_af = common_utils::compute_avg_af(afs);
                 double avg_query_time_ms = common_utils::compute_avg_query_time_ms(total_query_time, num_queries);
                 float qps = common_utils::compute_qps(num_queries, total_query_time);
-=======
-                float avg_recall = compute_avg_recall(recalls);
-                float avg_af = compute_avg_af(afs);
-                double avg_query_time_ms = compute_avg_query_time_ms(total_query_time, num_queries);
-                float qps = compute_qps(num_queries, total_query_time);
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
 
                 cout << "  Results: Recall=" << fixed << setprecision(4) << avg_recall
                      << ", AF=" << avg_af
@@ -287,15 +259,9 @@ void run_grid_search_sift(const string& train_file, const string& test_file,
 
     // Print top 10 results
     cout << "\nTop 10 parameter combinations (by recall):" << endl;
-<<<<<<< HEAD
     common_utils::print_separator(80, '-');
     cout << "Rank | k  | l  |   w   | Recall |  AF   |  QPS  | Q.Time(ms)" << endl;
     common_utils::print_separator(80, '-');
-=======
-    print_separator(80, '-');
-    cout << "Rank | k  | l  |   w   | Recall |  AF   |  QPS  | Q.Time(ms)" << endl;
-    print_separator(80, '-');
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     for (int i = 0; i < min(10, (int)results.size()); i++) {
         const auto& r = results[i];
         cout << setw(4) << (i+1) << " | "
@@ -307,11 +273,7 @@ void run_grid_search_sift(const string& train_file, const string& test_file,
              << setw(5) << setprecision(0) << r.qps << " | "
              << setw(9) << setprecision(3) << r.avg_query_time_ms << endl;
     }
-<<<<<<< HEAD
     common_utils::print_separator(80, '-');
-=======
-    print_separator(80, '-');
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
 }
 
 int main(int argc, char* argv[]) {
@@ -359,20 +321,12 @@ int main(int argc, char* argv[]) {
     }
 
     // Validate arguments
-<<<<<<< HEAD
     if (!common_utils::validate_required_files(train_file, test_file, output_file)) {
-=======
-    if (!validate_required_files(train_file, test_file, output_file)) {
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         cout << "Error: Missing required arguments" << endl;
         return 1;
     }
 
-<<<<<<< HEAD
     if (!common_utils::validate_dataset_type(type)) {
-=======
-    if (!validate_dataset_type(type)) {
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         cout << "Error: type must be 'mnist' or 'sift'" << endl;
         return 1;
     }

@@ -271,8 +271,4 @@ inline int find_optimal_k(const std::vector<std::vector<double>>& data,
 
 } // namespace kmeans
 
-<<<<<<< HEAD
 #endif // KMEANS_H
-=======
-#endif // KMEANS_H
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981

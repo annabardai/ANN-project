@@ -67,8 +67,4 @@ private:
 
 #include "lsh_template.tpp"
 
-<<<<<<< HEAD
 #endif // LSH_H
-=======
-#endif // LSH_H
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981

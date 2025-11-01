@@ -90,25 +90,18 @@ int main(int argc, char* argv[]) {
     
     // MNIST
     if (config.type == "mnist") {
-<<<<<<< HEAD
         cout << "Loading MNIST..." << endl;
-=======
-        cout << "Loading MNIST" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         MNISTData train = mnistread(config.input_file);
         MNISTData test = mnistread(config.query_file);
         cout << "Dataset: " << train.no_of_items << " images" << endl;
         cout << "Queries: " << test.no_of_items << " images" << endl;
 
-<<<<<<< HEAD
         // Apply max_train limit
         int num_train = train.no_of_items;
         if (config.max_train > 0 && config.max_train < num_train) {
             train.no_of_items = config.max_train;
             cout << "Processing first " << train.no_of_items << " train data only (early stopping)" << endl;
         }
-=======
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         // Apply max_queries limit
         int num_queries = test.no_of_items;
         if (config.max_queries > 0 && config.max_queries < num_queries) {
@@ -117,11 +110,7 @@ int main(int argc, char* argv[]) {
         }
 
         if (config.use_hypercube) {
-<<<<<<< HEAD
             cout << "Building Hypercube index..." << endl;
-=======
-            cout << "Starting Hypercube index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             hypercube::Hypercube<unsigned char> hc(train.get_images(), config.N, config.M, 784, config.kproj,
                                    config.w, static_cast<int>(config.R), config.probes, config.seed);
@@ -131,11 +120,7 @@ int main(int argc, char* argv[]) {
             process_queries(config, train.get_images(), test.get_images(), num_queries, hc, "Hypercube");
             
         } else if (config.use_lsh) {
-<<<<<<< HEAD
             cout << "Building LSH index..." << endl;
-=======
-            cout << "Starting LSH index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             lsh<unsigned char> lsh_index(784, config.w, config.k, config.l, config.seed);
             lsh_index.index(train.get_images());
@@ -151,11 +136,7 @@ int main(int argc, char* argv[]) {
                 }
                 optimize_kclusters(config, train_double);
 
-<<<<<<< HEAD
             cout << "Building IVFFlat index..." << endl;
-=======
-            cout << "starting " << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             ivfflat::IVFFlat<unsigned char> ivf_index(train.get_images(), config.N,
                                                       config.kclusters, config.nprobe,
@@ -171,11 +152,7 @@ int main(int argc, char* argv[]) {
                     train_double.emplace_back(img.begin(), img.end());
                 }
                 optimize_kclusters(config, train_double);
-<<<<<<< HEAD
             cout << "Building IVFPQ index..." << endl;
-=======
-            cout << "Starting IVFPQ index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             ivfpq::IVFPQ<unsigned char> ivfpq_index(train.get_images(), config.N,
                                                     config.kclusters, config.nprobe, config.M,
@@ -188,25 +165,18 @@ int main(int argc, char* argv[]) {
     }
     // SIFT
     else if (config.type == "sift") {
-<<<<<<< HEAD
         cout << "Loading SIFT..." << endl;
-=======
-        cout << "Loading SIFT" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         SIFTData train = siftread(config.input_file);
         SIFTData test = siftread(config.query_file);
         cout << "Dataset: " << train.no_of_vectors << " vectors" << endl;
         cout << "Queries: " << test.no_of_vectors << " vectors" << endl;
 
-<<<<<<< HEAD
         // Apply max_train limit
         int num_train = train.no_of_vectors;
         if (config.max_train > 0 && config.max_train < num_train) {
             train.no_of_vectors = config.max_train;
             cout << "Processing first " << train.no_of_vectors << " train data only (early stopping)" << endl;
         }
-=======
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         // Apply max_queries limit
         int num_queries = test.no_of_vectors;
         if (config.max_queries > 0 && config.max_queries < num_queries) {
@@ -215,11 +185,7 @@ int main(int argc, char* argv[]) {
         }
 
         if (config.use_hypercube) {
-<<<<<<< HEAD
             cout << "Building Hypercube index..." << endl;
-=======
-            cout << "Starting Hypercube index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             hypercube::Hypercube<float> hc(train.vectors, config.N, config.M, 128, config.kproj,
                                    config.w, static_cast<int>(config.R), config.probes, config.seed);
@@ -229,11 +195,7 @@ int main(int argc, char* argv[]) {
             process_queries(config, train.vectors, test.vectors, num_queries, hc, "Hypercube");
             
         } else if (config.use_lsh) {
-<<<<<<< HEAD
             cout << "Building LSH index..." << endl;
-=======
-            cout << "Starting LSH index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             lsh<float> lsh_index(128, config.w, config.k, config.l, config.seed);
             lsh_index.index(train.vectors);
@@ -249,11 +211,7 @@ int main(int argc, char* argv[]) {
                 }
                 optimize_kclusters(config, train_double);
 
-<<<<<<< HEAD
             cout << "Building IVFFlat index..." << endl;
-=======
-            cout << "Starting IVFFlat index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             ivfflat::IVFFlat<float> ivf_index(train.vectors, config.N,
                                               config.kclusters, config.nprobe,
@@ -270,11 +228,7 @@ int main(int argc, char* argv[]) {
                 }
                 optimize_kclusters(config, train_double);
 
-<<<<<<< HEAD
             cout << "Building IVFPQ index..." << endl;
-=======
-            cout << "Starting IVFPQ index" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
             auto t_start = chrono::high_resolution_clock::now();
             ivfpq::IVFPQ<float> ivfpq_index(train.vectors, config.N,
                                             config.kclusters, config.nprobe, config.M,
@@ -298,11 +252,7 @@ int main(int argc, char* argv[]) {
 
 // Helper function implementations
 void optimize_kclusters(const Config& config, const vector<vector<double>>& train_data) {
-<<<<<<< HEAD
     cout << "Optimizing kclusters using silhouette score..." << endl;
-=======
-    cout << "Optimizing kclusters using silhouette score" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     int optimal_k = kmeans::find_optimal_k(train_data, 10, 100, config.seed);
     const_cast<Config&>(config).kclusters = optimal_k; // Need to modify config
     cout << "Using optimal kclusters: " << config.kclusters << endl;
@@ -337,11 +287,7 @@ void process_queries(const Config& config,
                     auto& index,
                     const string& algorithm_name) {
     
-<<<<<<< HEAD
     cout << "Processing queries..." << endl;
-=======
-    cout << "Processing queries" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     cout << "Total queries to process: " << num_queries << endl;
     
     vector<vector<int>> approx_results, true_results, range_results;
@@ -431,11 +377,7 @@ void process_queries_lsh(const Config& config,
                         int num_queries,
                         lsh<T>& lsh_index) {
     
-<<<<<<< HEAD
     cout << "Processing queries..." << endl;
-=======
-    cout << "Processing queries" << endl;
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     cout << "Total queries to process: " << num_queries << endl;
     
     vector<vector<int>> approx_results, true_results, range_results;
@@ -495,8 +437,4 @@ void process_queries_lsh(const Config& config,
                 qps, t_approx_avg, t_true_avg);
 
     print_results(afs, recalls, qps, t_approx_avg, t_true_avg);
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981

@@ -68,10 +68,7 @@ Config parse_args(int argc, char* argv[]) {
         else if (arg == "-nprobe" && i + 1 < argc) config.nprobe = atoi(argv[++i]);
         else if (arg == "-nbits" && i + 1 < argc) config.nbits = atoi(argv[++i]);
         else if (arg == "-max_queries" && i + 1 < argc) config.max_queries = atoi(argv[++i]);
-<<<<<<< HEAD
         else if (arg == "-max_train" && i + 1 < argc) config.max_train = atoi(argv[++i]);
-=======
->>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     }
 
     // for sift defaults
