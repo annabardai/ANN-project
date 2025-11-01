@@ -2,6 +2,7 @@
 #include <vector>
 #include <fstream>
 #include <string>
+#include "mnist_read.h"
 using namespace std;
 
 void MNISTData::initialize_images() {
@@ -16,7 +17,7 @@ MNISTData mnistread(const std::string& filePath) {
     MNISTData mnist;
     std::ifstream input(filePath, std::ios::binary);
     if (!input) {
-        std::cerr << "Unable to open file" << std::endl;
+        std::cout << "Unable to open file" << std::endl;
         return MNISTData();
     }
 
@@ -42,7 +43,7 @@ MNISTData mnistread(const std::string& filePath) {
                 else if (offset == 12) mnist.no_of_rows = value;
                 else if (offset == 16) mnist.no_of_columns = value;
             }
-            continue; // keeps pixel loop clean
+            continue;
         }
 
         if (!initialized_images) {
@@ -51,7 +52,7 @@ MNISTData mnistread(const std::string& filePath) {
         }
 
         mnist.add_pixel(j, (unsigned char)byte);   // stores pixel
-        i++;                                       
+        i++;
 
         if (i == 784) {      // exactly 28*28 pixels
             i = 0;           // reset pixel index
