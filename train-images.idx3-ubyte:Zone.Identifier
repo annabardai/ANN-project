@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://github.com/
+HostUrl=https://raw.githubusercontent.com/mrgloom/MNIST-dataset-in-different-formats/refs/heads/master/data/Original%20dataset/train-images.idx3-ubyte
