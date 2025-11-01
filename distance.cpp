@@ -37,4 +37,8 @@ double euclidean_distance(const vector<double>& a, const vector<double>& b) {
     return distance(a, b, 2);
 }
 
+<<<<<<< HEAD
 } // namespace distance
+=======
+} // namespace distance
+>>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981

@@ -13,7 +13,11 @@ class IVFFlat {
 private:
     // Dataset
     std::vector<std::vector<T>> all_p;   // All dataset points
+<<<<<<< HEAD
     int number_of_points;                        // Number of points
+=======
+    int how_many;                        // Number of points
+>>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     int dimensions;                      // Dimensionality
 
     // Parameters

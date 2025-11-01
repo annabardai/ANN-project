@@ -14,7 +14,11 @@ template<typename T>
 IVFFlat<T>::IVFFlat(const std::vector<std::vector<T>>& all_points,
                     int n1, int kclusters1, int nprobe1, int r1, int seed) {
     
+<<<<<<< HEAD
     number_of_points = all_points.size();
+=======
+    how_many = all_points.size();
+>>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     dimensions = all_points[0].size();
     all_p = all_points;
     
@@ -26,7 +30,11 @@ IVFFlat<T>::IVFFlat(const std::vector<std::vector<T>>& all_points,
     
     // Convert data to double for k-means (k-means works with double)
     std::vector<std::vector<double>> data_double;
+<<<<<<< HEAD
     data_double.reserve(number_of_points);
+=======
+    data_double.reserve(how_many);
+>>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
     for (const auto& point : all_p) {
         data_double.emplace_back(point.begin(), point.end());
     }
@@ -38,7 +46,11 @@ IVFFlat<T>::IVFFlat(const std::vector<std::vector<T>>& all_points,
     inverted_lists.resize(kclusters);
     
     // Assign each point to its nearest centroid
+<<<<<<< HEAD
     for (int i = 0; i < number_of_points; ++i) {
+=======
+    for (int i = 0; i < how_many; ++i) {
+>>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         int nearest_cluster = find_nearest_centroid(all_p[i]);
         inverted_lists[nearest_cluster].push_back(i);
     }
@@ -150,9 +162,15 @@ std::vector<search::point_distance> IVFFlat<T>::range_search(const std::vector<T
 // get cluster added
 template<typename T>
 std::vector<int> IVFFlat<T>::get_cluster_added() const {
+<<<<<<< HEAD
     std::vector<int> added(number_of_points);
 
     for (int i = 0; i < number_of_points; ++i) {
+=======
+    std::vector<int> added(how_many);
+
+    for (int i = 0; i < how_many; ++i) {
+>>>>>>> 7773780232ef4b42c5e99456e861f37fd5a8d981
         // Find which cluster contains this point
         for (int cluster_id = 0; cluster_id < kclusters; ++cluster_id) {
             for (int point_idx : inverted_lists[cluster_id]) {
