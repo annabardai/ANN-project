@@ -1358815,6 +1358815,6 @@ R-near neighbors:
 59644
 Average AF: 1.01866
 Recall@1: 0.743
-QPS: 45.9175
-tApproximateAverage: 0.021778
-tTrueAverage: 0.101344
+QPS: 52.2751
+tApproximateAverage: 0.01913
+tTrueAverage: 0.09198
