@@ -1,6 +1,6 @@
 #include "utils.h"
 #include "mnist_read.h"
-#include "SIFTData.h"
+#include "SIFT_read.h"
 #include "lsh.h"
 #include "hypercube.h"
 #include "ivfflat.h"
@@ -8,6 +8,8 @@
 #include "search.h"
 #include <chrono>
 #include <iomanip>
+#include "lsh_utils.h"
+
 using namespace std::chrono;
 
 // Helper function declarations
@@ -134,7 +136,7 @@ int main(int argc, char* argv[]) {
                 for (const auto& img : train.get_images()) {
                     train_double.emplace_back(img.begin(), img.end());
                 }
-                optimize_kclusters(config, train_double);
+                //kyd optimize_kclusters(config, train_double);
 
             cout << "Building IVFFlat index..." << endl;
             auto t_start = chrono::high_resolution_clock::now();
@@ -151,7 +153,7 @@ int main(int argc, char* argv[]) {
                 for (const auto& img : train.get_images()) {
                     train_double.emplace_back(img.begin(), img.end());
                 }
-                optimize_kclusters(config, train_double);
+                //kyd optimize_kclusters(config, train_double);
             cout << "Building IVFPQ index..." << endl;
             auto t_start = chrono::high_resolution_clock::now();
             ivfpq::IVFPQ<unsigned char> ivfpq_index(train.get_images(), config.N,
@@ -209,7 +211,7 @@ int main(int argc, char* argv[]) {
                 for (const auto& vec : train.vectors) {
                     train_double.emplace_back(vec.begin(), vec.end());
                 }
-                optimize_kclusters(config, train_double);
+                //kyd optimize_kclusters(config, train_double);
 
             cout << "Building IVFFlat index..." << endl;
             auto t_start = chrono::high_resolution_clock::now();
@@ -226,7 +228,7 @@ int main(int argc, char* argv[]) {
                 for (const auto& vec : train.vectors) {
                     train_double.emplace_back(vec.begin(), vec.end());
                 }
-                optimize_kclusters(config, train_double);
+                //kyd optimize_kclusters(config, train_double);
 
             cout << "Building IVFPQ index..." << endl;
             auto t_start = chrono::high_resolution_clock::now();
@@ -254,7 +256,7 @@ int main(int argc, char* argv[]) {
 void optimize_kclusters(const Config& config, const vector<vector<double>>& train_data) {
     cout << "Optimizing kclusters using silhouette score..." << endl;
     int optimal_k = kmeans::find_optimal_k(train_data, 10, 100, config.seed);
-    const_cast<Config&>(config).kclusters = optimal_k; // Need to modify config
+    // kyd const_cast<Config&>(config).kclusters = optimal_k; // Need to modify config
     cout << "Using optimal kclusters: " << config.kclusters << endl;
 }
 

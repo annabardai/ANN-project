@@ -54,6 +54,6 @@ public:
 } // namespace ivfflat
 
 // Include template implementation
-#include "ivfflat_template.cpp"
+#include "ivfflat_template.tpp"
 
 #endif // IVFFLAT_H

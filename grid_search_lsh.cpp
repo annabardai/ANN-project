@@ -1,7 +1,7 @@
 #include "utils.h"
 #include "common_utils.h"
 #include "mnist_read.h"
-#include "SIFTData.h"
+#include "SIFT_read.h"
 #include "lsh.h"
 #include <chrono>
 #include <iomanip>

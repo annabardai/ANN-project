@@ -2,15 +2,15 @@ CXX = g++
 CXXFLAGS = -std=c++17 -Wall -O3
 
 # Source files
-SOURCES = main.cpp distance.cpp utils.cpp SIFTreader.cpp mnist_read.cpp search.cpp lsh_utils.cpp
+SOURCES = main.cpp distance.cpp utils.cpp SIFT_read.cpp mnist_read.cpp search.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 
 # Grid search source files
-GRID_SOURCES = grid_search_lsh.cpp distance.cpp utils.cpp SIFTreader.cpp mnist_read.cpp search.cpp lsh_utils.cpp
+GRID_SOURCES = grid_search_lsh.cpp distance.cpp utils.cpp SIFT_read.cpp mnist_read.cpp search.cpp
 GRID_OBJECTS = $(GRID_SOURCES:.cpp=.o)
 
 # Hypercube grid search source files
-GRID_HYPERCUBE_SOURCES = grid_search_hypercube.cpp distance.cpp utils.cpp SIFTreader.cpp mnist_read.cpp search.cpp lsh_utils.cpp
+GRID_HYPERCUBE_SOURCES = grid_search_hypercube.cpp distance.cpp utils.cpp SIFT_read.cpp mnist_read.cpp search.cpp
 GRID_HYPERCUBE_OBJECTS = $(GRID_HYPERCUBE_SOURCES:.cpp=.o)
 
 # Executables
@@ -74,18 +74,18 @@ test_mnist_ivfflat: $(EXEC)
 test_sift_ivfflat: $(EXEC)
 	./$(EXEC) -d sift_base.fvecs -q sift_query.fvecs \
 	          -o output_sift_ivfflat.txt -type sift -ivfflat \
-	          -seed 1 -kclusters 50 -nprobe 5 -N 1 -R 2.0
+	          -seed 1 -kclusters 50 -nprobe 5 -N 1 -R 2.0 
 
 # IVFPQ tests (with default parameters: seed=1, kclusters=50, nprobe=5, M=16, nbits=8, N=1, R=2000 for MNIST, R=2 for SIFT)
 test_mnist_ivfpq: $(EXEC)
 	./$(EXEC) -d train-images.idx3-ubyte -q t10k-images.idx3-ubyte \
 	          -o output_mnist_ivfpq.txt -type mnist -ivfpq \
-	          -seed 1 -kclusters 50 -nprobe 5 -M 16 -nbits 8 -N 1 -R 2000
+	          -seed 1 -kclusters 50 -nprobe 5 -M 16 -nbits 8 -N 1 -R 2000 -max_queries 100 
 
 test_sift_ivfpq: $(EXEC)
 	./$(EXEC) -d sift_base.fvecs -q sift_query.fvecs \
 	          -o output_sift_ivfpq.txt -type sift -ivfpq \
-	          -seed 1 -kclusters 50 -nprobe 5 -M 16 -nbits 8 -N 1 -R 2.0
+	          -seed 1 -kclusters 50 -nprobe 5 -M 16 -nbits 8 -N 1 -R 2.0 
 
 # Grid search tests
 grid_mnist: $(GRID_EXEC)

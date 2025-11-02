@@ -1,4 +1,4 @@
-#include "SIFTData.h"
+#include "SIFT_read.h"
 #include <iostream>
 #include <fstream>
 #include <cstring>
