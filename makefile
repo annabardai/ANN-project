@@ -85,7 +85,7 @@ test_mnist_ivfpq: $(EXEC)
 test_sift_ivfpq: $(EXEC)
 	./$(EXEC) -d sift_base.fvecs -q sift_query.fvecs \
 	          -o output_sift_ivfpq.txt -type sift -ivfpq \
-	          -seed 1 -kclusters 50 -nprobe 5 -M 16 -nbits 8 -N 1 -R 2.0 
+	          -seed 1 -kclusters 50 -nprobe 5 -M 16 -nbits 8 -N 1 -R 2.0 -max_queries 100 
 
 # Grid search tests
 grid_mnist: $(GRID_EXEC)
