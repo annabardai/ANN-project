@@ -2,6 +2,7 @@ from mnist_read import *
 from sift_read import *
 from knn_graph import *
 from knn_graph_adjacency import *
+from kahip_transform import *   
 import argparse
 import os
 
@@ -89,13 +90,17 @@ def main():
     if args.dataset == 'mnist':
         #create_mnist_knn_graph(args.file, args.k)
         n_points = get_max_node_id("mnist_knn_k.txt")  # this must print 60000
-        mnist_matrix = knn_file_to_mutual_adjacency("mnist_knn_k.txt", n_points)
-        save_sparse_adjacency_to_txt(mnist_matrix, "mnist_knn_adjacency.txt")
+        #mnist_matrix = knn_file_to_mutual_adjacency("mnist_knn_k.txt", n_points)
+        #save_sparse_adjacency_to_txt(mnist_matrix, "mnist_knn_adjacency.txt")
+        adjacency_txt_to_kahip_graph("mnist_knn_adjacency.txt", "mnist_knn.graph", n_points)
+        out = run_kahip("mnist_knn.graph", 8, output_file="mnist_knn.graph.part.8")
     elif args.dataset == 'sift':
         create_sift_knn_graph(args.file, args.k)
         n_points = get_max_node_id("sift_knn_k.txt")  # this must print 60000
         sift_matrix = knn_file_to_mutual_adjacency("sift_knn_k.txt", n_points)
         save_sparse_adjacency_to_txt(sift_matrix, "sift_knn_adjacency.txt")
+        adjacency_txt_to_kahip_graph("sift_knn_adjacency.txt", "sift_knn.graph", n_points)
+        out = run_kahip("sift_knn.graph", 8, output_file="sift_knn.graph.part.8")
         
 
     
