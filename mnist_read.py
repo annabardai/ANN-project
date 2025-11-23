@@ -1,5 +1,6 @@
 import struct
 from typing import List
+import numpy as np
 
 class MNISTData:
     def __init__(self):
@@ -15,7 +16,7 @@ class MNISTData:
     def add_pixel(self, j: int, pixel: int):
         self.images[j].append(pixel)
 
-def mnistread(file_path: str) -> MNISTData:
+def mnistread(file_path: str, vector_output: str) -> MNISTData:
     mnist = MNISTData()
     
     try:
@@ -65,4 +66,6 @@ def mnistread(file_path: str) -> MNISTData:
         print("Unable to open file")
         return MNISTData()
     
+    X = np.array([[px / 255.0 for px in img] for img in mnist.images], dtype=np.float32)   
+    np.save(vector_output+ ".npy", X)
     return mnist
