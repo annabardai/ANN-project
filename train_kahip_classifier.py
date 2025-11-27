@@ -7,7 +7,7 @@ from torch.utils.data import DataLoader, TensorDataset, random_split
 class FeedforwardClassifier(nn.Module):
     def __init__(self, input_dim, num_classes, hidden_dim=64, num_layers=3):
         super().__init__()
-        layers = [nn.Linear(input_dim, hidden_dim), nn.ReLU()]
+        layers = [nn.Linear(input_dim, hidden_dim), nn.ReLU()] #using ReLU function according to assignment instructions
         for _ in range(num_layers - 1):
             layers += [nn.Linear(hidden_dim, hidden_dim), nn.ReLU()]
         layers += [nn.Linear(hidden_dim, num_classes)]

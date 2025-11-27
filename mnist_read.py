@@ -20,7 +20,7 @@ def mnistread(file_path: str, vector_output: str) -> MNISTData:
     mnist = MNISTData()
     
     try:
-        with open(file_path, 'rb') as input_file:
+        with open(file_path, 'rb') as input_file: #read binary
             offset = 0
             i = 0  # pixel counter
             j = 0  # image index
@@ -66,6 +66,6 @@ def mnistread(file_path: str, vector_output: str) -> MNISTData:
         print("Unable to open file")
         return MNISTData()
     
-    X = np.array([[px / 255.0 for px in img] for img in mnist.images], dtype=np.float32)   
-    np.save(vector_output+ ".npy", X)
+    npvectors = np.array([[px / 255.0 for px in img] for img in mnist.images], dtype=np.float32)   
+    np.save(vector_output+ ".npy", npvectors)
     return mnist

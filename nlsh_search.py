@@ -7,23 +7,20 @@ import time
 import pickle
 
 def load_vectors_from_file(datafile, dset_type, output_npy=None):
-    """
-    Loads and returns the dataset as a numpy array of floats, saves to npy if output_npy given.
-    """
     if dset_type == "mnist":
         from mnist_read import mnistread
         mnist = mnistread(datafile, output_npy.rstrip(".npy") if output_npy else "tmp_vectors")
-        X = np.array([[px / 255.0 for px in img] for img in mnist.images], dtype=np.float32)
+        vectors_k = np.array([[px / 255.0 for px in img] for img in mnist.images], dtype=np.float32)
         if output_npy:
-            np.save(output_npy, X)
-        return X
+            np.save(output_npy, vectors_k)
+        return vectors_k
     elif dset_type == "sift":
         from sift_read import siftread
         sift = siftread(datafile, output_npy.rstrip(".npy") if output_npy else "tmp_vectors")
-        X = np.array(sift.vectors, dtype=np.float32)
+        vectors_k = np.array(sift.vectors, dtype=np.float32)
         if output_npy:
-            np.save(output_npy, X)
-        return X
+            np.save(output_npy, vectors_k)
+        return vectors_k
     else:
         raise ValueError("Unknown dataset type: " + dset_type)
 
@@ -33,7 +30,7 @@ def load_labels(index_prefix):
         return np.array([int(line.strip()) for line in f if line.strip()], dtype=np.int64)
 
 def build_inverted_file(index_prefix):
-    # Load the inverted file as label->list-of-point-indices dict
+    # inverted file as label
     with open(index_prefix + "_inverted.pkl", "rb") as f:
         return pickle.load(f)
 
@@ -72,10 +69,10 @@ def true_exhaustive_nn(query, database, N, R=None):
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('-d', required=True, help='Αρχείο δεδομένων (πλήρες dataset)')
-    parser.add_argument('-q', required=True, help='Αρχείο ερωτημάτων')
-    parser.add_argument('-i', required=True, help='Path ευρετηρίου (prefix from nlsh_build.py)')
-    parser.add_argument('-o', required=True, help='Αρχείο εξόδου')
+    parser.add_argument('-d', required=True, help='Full dataset')
+    parser.add_argument('-q', required=True, help='query dataset')
+    parser.add_argument('-i', required=True, help='index file')
+    parser.add_argument('-o', required=True, help='output file')
     parser.add_argument('-type', required=True, choices=['mnist', 'sift'])
     parser.add_argument('-N', type=int, default=1)
     parser.add_argument('-R', type=float, default=None)
@@ -94,9 +91,8 @@ def main():
 
     range_search = args.range.lower() == 'true'
 
-    # --- Load database and queries ---
-    db_npy = args.i + "_vectors.npy"
-    Q_npy = "tmp_qvecs.npy"
+    db_npy = args.i + "_vectors.npy" #database vectors npy
+    Q_npy = "tmp_qvecs.npy" #query vectors npy
 
     if not os.path.exists(db_npy):
         db_vectors = load_vectors_from_file(args.d, dset_type, db_npy)
@@ -108,11 +104,10 @@ def main():
     else:
         queries = load_vectors_from_file(args.q, dset_type, Q_npy)
 
-    # --- Load labels, build inverted file, load model ---
-    labels = load_labels(args.i)
-    num_bins = int(labels.max()) + 1
-    inverted_file = build_inverted_file(args.i)
-    model = load_model(args.i, db_vectors.shape[1], num_bins, nodes=args.nodes, layers=args.layers)
+    labels = load_labels(args.i) #load KaHIP partition labels
+    num_bins = int(labels.max()) + 1 #number of bins/partitions
+    inverted_file = build_inverted_file(args.i) #build inverted index
+    model = load_model(args.i, db_vectors.shape[1], num_bins, nodes=args.nodes, layers=args.layers) #load trained classifier model
 
     METHOD_NAME = "Neural LSH"
     N = args.N
@@ -124,52 +119,55 @@ def main():
     start_all = time.time()
     with open(args.o, "w") as fout:
         for qi, q in enumerate(queries):
-            q_id = qi  # If you have true IDs, use them here; otherwise query index
-
-            # --- Approximate Nearest Neighbor Search (Multi-probe Neural LSH) ---
+            q_id = qi            
             t0 = time.time()
             q_tensor = torch.from_numpy(q).unsqueeze(0)
             with torch.no_grad():
                 logits = model(q_tensor)
-                probs = F.softmax(logits, dim=1).cpu().numpy().squeeze()
+                probs = F.softmax(logits, dim=1).cpu().numpy().squeeze() #calculate approximate neighbors nLSH
             candidate_idxs = get_candidates_from_top_bins(probs, args.T, inverted_file)
             idxs, approx_dists = exhaustive_search(q, db_vectors, candidate_idxs, N)
             tApprox = time.time() - t0
 
-            # --- True (full dataset) Brute-force Search ---
+            
             t1 = time.time()
-            true_idxs, true_dists, r_near = true_exhaustive_nn(q, db_vectors, N, R)
+            true_idxs, true_dists, r_near = true_exhaustive_nn(q, db_vectors, N, R) # brute-force search
             tTrue = time.time() - t1
 
-            # --- Calculate metrics for this query ---
-            af = np.mean(approx_dists / (true_dists + 1e-9)) if len(approx_dists) == N else 0.0
-            recall = len(set(idxs) & set(true_idxs)) / N if N > 0 else 0.0
+            
+            af = np.mean(approx_dists / (true_dists + 1e-9)) if len(approx_dists) == N else 0.0 #calculate approximation factor
+            recall = len(set(idxs) & set(true_idxs)) / N if N > 0 else 0.0 #calculate recall
 
             sum_AF += af
             sum_recall += recall
-            sum_tApprox += tApprox
-            sum_tTrue += tTrue
+            sum_tApprox += tApprox #cumulative approximate search time
+            sum_tTrue += tTrue #cumulative true search time
 
-            # --- Output for this query ---
-            # fout.write(f"{METHOD_NAME}\n")
-            # fout.write(f"Query: {q_id}\n")
-            # for i, db_idx in enumerate(idxs):
-            #     fout.write(f"Nearest neighbor-{i+1}: {db_idx}\n")
-            #     fout.write(f"distanceApproximate: {approx_dists[i]:.8f}\n")
-            #     distance_true = float(np.linalg.norm(db_vectors[db_idx] - q))
-            #     fout.write(f"distanceTrue: {distance_true:.8f}\n")
-            # fout.write(f"R-near neighbors:\n")
-            # for db_idx in r_near:
-            #     fout.write(f"{db_idx}\n")
+            #query output written on file
+            fout.write(f"{METHOD_NAME}\n")
+            fout.write(f"Query: {q_id}\n")
+            for i, db_idx in enumerate(idxs):
+                fout.write(f"Nearest neighbor-{i+1}: {db_idx}\n")
+                fout.write(f"distanceApproximate: {approx_dists[i]:.8f}\n")
+                distance_true = float(np.linalg.norm(db_vectors[db_idx] - q))
+                fout.write(f"distanceTrue: {distance_true:.8f}\n")
+            fout.write(f"R-near neighbors:\n")
+            for db_idx in r_near:
+               fout.write(f"{db_idx}\n")
 
     end_all = time.time()
     QPS = Q / (end_all - start_all)
     with open(args.o, "a") as fout:
         fout.write(f"Average AF: {sum_AF/Q:.8f}\n")
+        print(f"Average AF: {sum_AF/Q:.8f}\n")
         fout.write(f"Recall@N: {sum_recall/Q:.8f}\n")
+        print(f"Recall@N: {sum_recall/Q:.8f}\n")
         fout.write(f"QPS: {QPS:.8f}\n")
+        print(f"QPS: {QPS:.8f}\n")
         fout.write(f"tApproximateAverage: {sum_tApprox/Q:.8f}\n")
+        print(f"tApproximateAverage: {sum_tApprox/Q:.8f}\n")
         fout.write(f"tTrueAverage: {sum_tTrue/Q:.8f}\n")
+        print(f"tTrueAverage: {sum_tTrue/Q:.8f}\n")
 
     print(f"Wrote search results to {args.o}")
 

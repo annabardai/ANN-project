@@ -4,7 +4,7 @@ import numpy as np
 from typing import List
 
 class SIFTData:
-    def __init__(self):
+    def __init__(self): #constructor
         self.dimension = 0
         self.no_of_vectors = 0
         self.vectors = []
@@ -19,23 +19,23 @@ def siftread(file_path: str, vector_output: str) -> SIFTData:
     sift = SIFTData()
     
     try:
-        with open(file_path, 'rb') as input_file:
-            input_file.seek(0, 2)  # Seek to end
+        with open(file_path, 'rb') as input_file: #read as binary
+            input_file.seek(0, 2)  #seek to end of file
             file_size = input_file.tell()
             input_file.seek(0, 0)
             sift.no_of_vectors = file_size // 516
             
             if sift.no_of_vectors == 0:
-                print("File is too small or empty")
+                print("file read error") #empty file
                 return SIFTData()
             
             sift.initialize_vectors()
             
             for j in range(sift.no_of_vectors):
-                dim_bytes = input_file.read(4)
-                if not dim_bytes or len(dim_bytes) != 4:
+                dimension_bytes = input_file.read(4)
+                if not dimension_bytes or len(dimension_bytes) != 4:
                     break
-                sift.dimension = struct.unpack('<i', dim_bytes)[0]
+                sift.dimension = struct.unpack('<i', dimension_bytes)[0]
                 for _ in range(128):
                     float_bytes = input_file.read(4)
                     if not float_bytes or len(float_bytes) != 4:
@@ -48,9 +48,9 @@ def siftread(file_path: str, vector_output: str) -> SIFTData:
                     for k in range(len(sift.vectors[j])):
                         sift.vectors[j][k] /= magnitude
     except IOError:
-        print("Unable to open file")
+        print("file could not be opened")
         return SIFTData()
     
-    X = np.array(sift.vectors, dtype=np.float32)
-    np.save(vector_output + ".npy", X)
+    npvectors = np.array(sift.vectors, dtype=np.float32)
+    np.save(vector_output + ".npy", npvectors)
     return sift
