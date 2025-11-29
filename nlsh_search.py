@@ -114,8 +114,13 @@ def main():
     R = outRadius
     Q = len(queries)
 
-    sum_AF, sum_recall, sum_tApprox, sum_tTrue = 0, 0, 0, 0
-
+    
+    sum_AF = 0.0
+    count_AF = 0
+    sum_recall = 0.0
+    sum_tApprox = 0.0
+    sum_tTrue = 0.0
+    
     start_all = time.time()
     with open(args.o, "w") as fout:
         for qi, q in enumerate(queries):
@@ -135,10 +140,22 @@ def main():
             tTrue = time.time() - t1
 
             
-            af = np.mean(approx_dists / (true_dists + 1e-9)) if len(approx_dists) == N else 0.0 #calculate approximation factor
+            eps = 1e-6  # avoid dividing by tiny true distances
+            if len(approx_dists) == N and len(true_dists) == N:
+                # mask out extremely small true distances (likely self-matches)
+                valid_mask = true_dists > eps
+                if valid_mask.sum() > 0:
+                    af = np.mean(approx_dists[valid_mask] / (true_dists[valid_mask] + eps))
+                else:
+                    # fallback: compare means (less sensitive to zeros)
+                    af = (np.mean(approx_dists) / (np.mean(true_dists) + eps))
+            else:
+                af = np.nan  # skip queries without full results
+             #calculate approximation factor
             recall = len(set(idxs) & set(true_idxs)) / N if N > 0 else 0.0 #calculate recall
 
-            sum_AF += af
+            sum_AF += 0 if np.isnan(af) else af
+            count_AF += 0 if np.isnan(af) else 1
             sum_recall += recall
             sum_tApprox += tApprox #cumulative approximate search time
             sum_tTrue += tTrue #cumulative true search time
@@ -155,11 +172,12 @@ def main():
             for db_idx in r_near:
                fout.write(f"{db_idx}\n")
 
+    avg_AF = (sum_AF / count_AF) if count_AF > 0 else float('nan')
     end_all = time.time()
     QPS = Q / (end_all - start_all)
     with open(args.o, "a") as fout:
-        fout.write(f"Average AF: {sum_AF/Q:.8f}\n")
-        print(f"Average AF: {sum_AF/Q:.8f}\n")
+        fout.write(f"Average AF: {avg_AF:.8f}\n")
+        print(f"Average AF: {avg_AF:.8f}\n")
         fout.write(f"Recall@N: {sum_recall/Q:.8f}\n")
         print(f"Recall@N: {sum_recall/Q:.8f}\n")
         fout.write(f"QPS: {QPS:.8f}\n")
