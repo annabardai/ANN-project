@@ -1,6 +1,6 @@
 import subprocess
 
-def run_kahip(graph_file, num_parts, output_filename=None, imbalance=0.03):
+def run_kahip(graph_file, num_parts, output_filename=None, imbalance=0.03): #runs kahip to partition the graph
     import os
 
     if not output_filename:
@@ -11,13 +11,13 @@ def run_kahip(graph_file, num_parts, output_filename=None, imbalance=0.03):
     cmd = [
         kahip_bin,
         graph_file,
-        f"--k={num_parts}",
-        "--preconfiguration=fast",
-        f"--imbalance={imbalance}",
+        f"--k={num_parts}", #number of partitions
+        "--preconfiguration=fast", #fast preconfiguration
+        f"--imbalance={imbalance}", #load balance constraint
         f"--output_filename={output_filename}"
     ]
     print(f"running: {' '.join(cmd)}")
-    result = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    result = subprocess.run(cmd, check=True, capture_output=True, text=True) #run external kahip process
 
     print(result.stdout)
     print(result.stderr)
@@ -27,14 +27,14 @@ def run_kahip(graph_file, num_parts, output_filename=None, imbalance=0.03):
 
 
 
-def adjacency_to_kahip_graph(input_file, output_file, num_nodes):
+def adjacency_to_kahip_graph(input_file, output_file, num_nodes): #converts an edge liist to kahip adjacency list format
     
-    adj = [[] for _ in range(num_nodes)]
-    with open(input_file) as f: # build adjacency list
+    adj = [[] for _ in range(num_nodes)] #initialize adjacency list
+    with open(input_file) as f: # build 
         for line in f:
-            i, j, val = map(int, line.split())
+            i, j, val = map(int, line.split()) #undirected graph-> add both directions
             adj[i].append(j)
-            adj[j].append(i)  # undirected
+            adj[j].append(i)  
 
     for neigh in adj: 
     
@@ -46,7 +46,7 @@ def adjacency_to_kahip_graph(input_file, output_file, num_nodes):
                 new_neigh.append(n) 
         neigh[:] = new_neigh #removing duplicates and self loops
 
-    edge_count = sum(len(neigh) for neigh in adj) // 2  # undirected edges
+    edge_count = sum(len(neigh) for neigh in adj) // 2  # undirected edges (each appears twice)
     with open(output_file, "w") as f:
         f.write(f"{num_nodes} {edge_count}\n")
         for neigh in adj:

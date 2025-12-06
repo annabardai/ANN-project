@@ -7,6 +7,7 @@ import time
 import pickle
 
 def load_vectors_from_file(datafile, dset_type, output_npy=None):
+    #decoding raw dataset files (mnist/sift) into vectors
     if dset_type == "mnist":
         from mnist_read import mnistread
         mnist = mnistread(datafile, output_npy.rstrip(".npy") if output_npy else "tmp_vectors")
@@ -22,9 +23,11 @@ def load_vectors_from_file(datafile, dset_type, output_npy=None):
             np.save(output_npy, vectors_k)
         return vectors_k
     else:
+        #wrong dataset type
         raise ValueError("Unknown dataset type: " + dset_type)
 
 def load_labels(index_prefix):
+    #reading one label per vector(partition labels from KaHIP)
     labels_path = index_prefix + "_labels.txt"
     with open(labels_path) as f:
         return np.array([int(line.strip()) for line in f if line.strip()], dtype=np.int64)
@@ -34,16 +37,16 @@ def build_inverted_file(index_prefix):
     with open(index_prefix + "_inverted.pkl", "rb") as f:
         return pickle.load(f)
 
-def load_model(index_prefix, input_dim, num_bins, nodes=64, layers=3):
+def load_model(index_prefix, input_dim, num_bins, nodes=64, layers=3): #loading trained classifier model
     model_path = index_prefix + "_model.pth"
     from train_kahip_classifier import FeedforwardClassifier
     model = FeedforwardClassifier(input_dim, num_bins, hidden_dim=nodes, num_layers=layers)
     model.load_state_dict(torch.load(model_path, map_location="cpu"))
-    model.eval()
+    model.eval() # disable gradients
     return model
 
 def get_candidates_from_top_bins(probs, T, inverted_file):
-    top_bins = probs.argsort()[-T:][::-1]
+    top_bins = probs.argsort()[-T:][::-1] #top T most probable partitions predicted by the model
     candidates = []
     for b in top_bins:
         candidates.extend(inverted_file.get(b, []))
@@ -51,16 +54,17 @@ def get_candidates_from_top_bins(probs, T, inverted_file):
 
 def exhaustive_search(query, database, candidate_idxs, topN):
     if not candidate_idxs:
-        return [], []
+        return [], [] # no candidates found
     candidates = database[candidate_idxs]
-    dists = np.linalg.norm(candidates - query, axis=1)
-    idxs = np.argsort(dists)[:topN]
+    dists = np.linalg.norm(candidates - query, axis=1) #we only compute distances inside selected partitions
+    idxs = np.argsort(dists)[:topN] #top N nearest neighbors 
     return [candidate_idxs[i] for i in idxs], dists[idxs]
 
-def true_exhaustive_nn(query, database, N, R=None):
+def true_exhaustive_nn(query, database, N, R=None): # brute-force search for true nearest neighbors
     dists = np.linalg.norm(database - query, axis=1)
     sorted_idx = np.argsort(dists)
-    nn_idx = sorted_idx[:N]
+    nn_idx = sorted_idx[:N] # true top N nearest neighbors
+    #true R-range neighbors 
     if R is not None:
         r_near = sorted_idx[dists[sorted_idx] <= R]
     else:
@@ -85,25 +89,28 @@ def parse_args():
 def main():
     args = parse_args()
     dset_type = args.type
-    outRadius = args.R
+    outRadius = args.R # default radius if not provided
     if outRadius is None:
         outRadius = 2000 if dset_type == "mnist" else 2800
 
     range_search = args.range.lower() == 'true'
 
+    #storing database and query vectors
     db_npy = args.i + "_vectors.npy" #database vectors npy
     Q_npy = "tmp_qvecs.npy" #query vectors npy
 
+    #load database vectors
     if not os.path.exists(db_npy):
         db_vectors = load_vectors_from_file(args.d, dset_type, db_npy)
     else:
         db_vectors = np.load(db_npy)
-
+    #load query vectors
     if args.q.endswith(".npy") and os.path.exists(args.q):
         queries = np.load(args.q)
     else:
         queries = load_vectors_from_file(args.q, dset_type, Q_npy)
 
+    #load kaHIP partition labels, inverted file and trained model
     labels = load_labels(args.i) #load KaHIP partition labels
     num_bins = int(labels.max()) + 1 #number of bins/partitions
     inverted_file = build_inverted_file(args.i) #build inverted index
@@ -114,7 +121,7 @@ def main():
     R = outRadius
     Q = len(queries)
 
-    
+    #initializing metrics
     sum_AF = 0.0
     count_AF = 0
     sum_recall = 0.0

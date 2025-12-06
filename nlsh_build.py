@@ -19,7 +19,7 @@ def save_inverted_index(labels, path): #saving inverted vector index
     with open(path, "wb") as f:
         pickle.dump(dict(inverted), f)
 
-def main():
+def main(): #pipline to build nlsh index
     parser = argparse.ArgumentParser(description='nlsh_build: build k-NN graph, partition, train classifier and create index.')
     parser.add_argument('-d', required=True, help='Input dataset file (e.g., input.dat)')
     parser.add_argument('-i', required=True, help='Index output prefix/path (e.g., nlsh_index)')
@@ -37,11 +37,13 @@ def main():
     parser.add_argument('--subset', type=int, default=None, help='If set, use only this many samples from the start of the dataset')
     args = parser.parse_args()
 
+    # Set random seeds for reproducibility
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
 
     
-    vectors_npy = args.i + "_vectors.npy" # loading data and building vectors
+    vectors_npy = args.i + "_vectors.npy" #output file for vectors
+    # loading data and building vectors
     if args.type == 'mnist':
         mnistread(args.d, args.i + "_vectors")  # saves {args.i}_vectors.npy
         npvectors = np.load(vectors_npy)
@@ -60,22 +62,21 @@ def main():
         print(f"using the entire dataset")
     
     knn_graph_file = args.i + "_knn.txt" #building knn graph
-    knn_graph = KNNGraph(k=args.knn)
-    knn_graph.build(npvectors)
+    knn_graph = KNNGraph(k=args.knn) # k-nearest neighbors per point
+    knn_graph.build(npvectors) # build knn using sklearn
     knn_graph.save_to_file(knn_graph_file)
     n_points = len(npvectors)
 
     
-    mutual_adj = knn_file_to_mutual_adjacency_graph(knn_graph_file, n_points) #building mutual adjacency graph
+    mutual_adj = knn_file_to_mutual_adjacency_graph(knn_graph_file, n_points) #building mutual adjacency graph(each directed edge weighs 1, mutual edges weigh 2)
     mutual_adj_file = args.i + "_adjacency.txt"
     save_sparse_adjacency_to_txt(mutual_adj, mutual_adj_file)
 
-    
     kahip_graph_file = args.i + ".graph"
     adjacency_to_kahip_graph(mutual_adj_file, kahip_graph_file, n_points) # converting to kahip format,
     kahip_part_file = args.i + f".graph.part.{args.m}"
     mode_dict = {0: "fast", 1: "eco", 2: "strong"}
-    kahip_mode = mode_dict.get(args.kahip_mode, "strong")
+    kahip_mode = mode_dict.get(args.kahip_mode, "strong") #default to strong( mode affects speed vs quality of partitioning)
     run_kahip(kahip_graph_file, args.m, output_filename=kahip_part_file, imbalance=args.imbalance) #kahip execution
 
     
@@ -86,13 +87,15 @@ def main():
     # train mlp classifier to predict the label from the given vector
     num_classes = int(labels.max()) + 1
     model = FeedforwardClassifier(input_dim=npvectors.shape[1], num_classes=num_classes, hidden_dim=args.nodes, num_layers=args.layers)
-    model = train_classifier(npvectors, labels, num_classes, batch_size=args.batch_size, epochs=args.epochs, lr=args.lr, model=model, seed=args.seed)
+    model = train_classifier(npvectors, labels, num_classes, batch_size=args.batch_size, epochs=args.epochs, lr=args.lr, model=model, seed=args.seed) #training using pytorch
+    # saving the trained model
     model_path = args.i + "_model.pth"
     torch.save(model.state_dict(), model_path)
 
     inverted_file_path = args.i + "_inverted.pkl"
     save_inverted_index(labels, inverted_file_path) #saving index
 
+    # Final output message
     print(f"Index built and saved, files:\n{vectors_npy}\n{args.i}_labels.txt\n{model_path}\n{inverted_file_path}")
 
 if __name__ == "__main__":

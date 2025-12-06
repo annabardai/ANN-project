@@ -29,9 +29,9 @@ class KNNGraph:
         print("kNN graph construction completed.")
     
     def get_neighbors(self, node_id: int):
-        return self.graph.get(node_id, []) #retrieve the nearest neighbors for a specific node
+        return self.graph.get(node_id, []) #return the k nearest neighbors for a specific node
 
-    def save_to_file(self, filename: str):
+    def save_to_file(self, filename: str): #save knn graph in requested format
         with open(filename, 'w') as f:
             f.write(f"{self.k}\n")
             for node_id, neighbors in self.graph.items():
@@ -39,10 +39,10 @@ class KNNGraph:
                 f.write(f"{node_id} {neighbor_str}\n")
         print(f"kNN graph saved to {filename} file")
 
-    def load_from_file(self, filename: str):
+    def load_from_file(self, filename: str): #load graph
         self.graph = {}
         with open(filename, 'r') as f:
-            self.k = int(f.readline().strip())
+            self.k = int(f.readline().strip()) #first line has k
             for line in f:
                 parts = line.strip().split()
                 node_id = int(parts[0])
