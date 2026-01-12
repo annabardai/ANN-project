@@ -1,0 +1,11 @@
+# Core ML/Scientific Libraries
+torch
+numpy
+scikit-learn
+
+# Bioinformatics
+fair-esm
+biopython
+
+# Optional for progress bars
+tqdm

@@ -1,0 +1,1147 @@
+Query Protein: A0A009I3Y5
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0031 |   319.2 |                0.00%
+Hypercube       |          0.0075 |   133.0 |                0.00%
+NeuralLSH       |          0.0104 |    95.8 |                0.00%
+IVFFlat         |          0.0125 |    79.7 |                3.23%
+IVFPQ           |          0.0170 |    58.7 |                0.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q8EJX6|SELO_SHEON |       0.0848 |             N/A |               No | False positive
+2     | sp|A1RPL0|SELO_SHESW |       0.0872 |             N/A |               No | False positive
+3     | sp|O74738|SET10_SCHPO |       0.0930 |             N/A |               No | False positive
+4     | sp|A1SYY3|UREF_PSYIN |       0.0984 |             N/A |               No | False positive
+5     | sp|B1KHV0|MUTL_SHEWM |       0.1012 |             N/A |               No | False positive
+6     | sp|Q87NI7|TPDA_VIBPA |       0.1117 |             N/A |               No | False positive
+7     | sp|A7ZKA2|TORD_ECO24 |       0.1140 |             N/A |               No | False positive
+8     | sp|A5DSF0|YME2_LODEL |       0.1188 |             N/A |               No | False positive
+9     | sp|A9MU47|FLIT_SALPB |       0.1206 |             N/A |               No | False positive
+10    | sp|A8H8G8|MUTL_SHEPA |       0.1218 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A5UG81|KDKA_HAEIG |       0.0603 |             N/A |               No | False positive
+2     | sp|P44033|Y665_HAEIN |       0.0651 |             N/A |               No | False positive
+3     | sp|P14181|LICA2_HAEIF |       0.0665 |             N/A |               No | False positive
+4     | sp|Q8EKA0|SELU_SHEON |       0.0752 |             N/A |               No | False positive
+5     | sp|B2K7I7|RAVA_YERPB |       0.0777 |             N/A |               No | False positive
+6     | sp|Q12SQ2|SELU_SHEDO |       0.0811 |             N/A |               No | False positive
+7     | sp|A3DA85|SELU_SHEB5 |       0.0842 |             N/A |               No | False positive
+8     | sp|Q4QLU9|RLMC_HAEI8 |       0.0843 |             N/A |               No | False positive
+9     | sp|P24362|KRB2_VACCW |       0.0897 |             N/A |               No | False positive
+10    | sp|C1EQQ8|MTNK_BACC3 |       0.0899 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A5UG81|KDKA_HAEIG |       0.0603 |             N/A |               No | False positive
+2     | sp|P14181|LICA2_HAEIF |       0.0665 |             N/A |               No | False positive
+3     | sp|Q8EKA0|SELU_SHEON |       0.0752 |             N/A |               No | False positive
+4     | sp|B2K7I7|RAVA_YERPB |       0.0777 |             N/A |               No | False positive
+5     | sp|Q12SQ2|SELU_SHEDO |       0.0811 |             N/A |               No | False positive
+6     | sp|A3DA85|SELU_SHEB5 |       0.0842 |             N/A |               No | False positive
+7     | sp|Q8EJX6|SELO_SHEON |       0.0848 |             N/A |               No | False positive
+8     | sp|A1RPL0|SELO_SHESW |       0.0872 |             N/A |               No | False positive
+9     | sp|A0L1Z0|SELO_SHESA |       0.0892 |             N/A |               No | False positive
+10    | sp|C1EQQ8|MTNK_BACC3 |       0.0899 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A5UG81|KDKA_HAEIG |       0.0603 |             N/A |               No | False positive
+2     | sp|P44033|Y665_HAEIN |       0.0651 |             N/A |               No | False positive
+3     | sp|P14181|LICA2_HAEIF |       0.0665 |             N/A |               No | False positive
+4     | sp|Q8EKA0|SELU_SHEON |       0.0752 |             N/A |               No | False positive
+5     | sp|Q12SQ2|SELU_SHEDO |       0.0811 |             N/A |               No | False positive
+6     | sp|A1SW96|MNMC_PSYIN |       0.0831 |             N/A |               No | False positive
+7     | sp|A3DA85|SELU_SHEB5 |       0.0842 |             N/A |               No | False positive
+8     | sp|Q4QLU9|RLMC_HAEI8 |       0.0843 |             N/A |               No | False positive
+9     | sp|P47448|UVRC_MYCGE |       0.0874 |             N/A |               No | False positive
+10    | sp|P24362|KRB2_VACCW |       0.0897 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A1SW96|MNMC_PSYIN |       0.0809 |             N/A |               No | False positive
+2     | sp|A5UG81|KDKA_HAEIG |       0.0820 |             N/A |               No | False positive
+3     | sp|P14181|LICA2_HAEIF |       0.0861 |             N/A |               No | False positive
+4     | sp|Q8EKA0|SELU_SHEON |       0.0863 |             N/A |               No | False positive
+5     | sp|B2K7I7|RAVA_YERPB |       0.0871 |             N/A |               No | False positive
+6     | sp|E1WH94|MLRA_SALTS |       0.0881 |             N/A |               No | False positive
+7     | sp|Q7VM59|MNMC_HAEDU |       0.0897 |             N/A |               No | False positive
+8     | sp|P0DMD0|RCSA_ECOLX |       0.0900 |             N/A |               No | False positive
+9     | sp|P44033|Y665_HAEIN |       0.0920 |             N/A |               No | False positive
+10    | sp|Q87PM1|KT3K_VIBPA |       0.0920 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009PCK4
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0004 |  2597.1 |                0.00%
+Hypercube       |          0.0043 |   231.6 |                0.00%
+NeuralLSH       |          0.0047 |   212.9 |                0.00%
+IVFFlat         |          0.0108 |    92.7 |                3.45%
+IVFPQ           |          0.0163 |    61.4 |                0.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q8EJX6|SELO_SHEON |       0.0847 |             N/A |               No | False positive
+2     | sp|A1RPL0|SELO_SHESW |       0.0870 |             N/A |               No | False positive
+3     | sp|O74738|SET10_SCHPO |       0.0926 |             N/A |               No | False positive
+4     | sp|A1SYY3|UREF_PSYIN |       0.0994 |             N/A |               No | False positive
+5     | sp|B1KHV0|MUTL_SHEWM |       0.1016 |             N/A |               No | False positive
+6     | sp|Q87NI7|TPDA_VIBPA |       0.1116 |             N/A |               No | False positive
+7     | sp|A7ZKA2|TORD_ECO24 |       0.1140 |             N/A |               No | False positive
+8     | sp|A5DSF0|YME2_LODEL |       0.1179 |             N/A |               No | False positive
+9     | sp|Q9R9D6|WAAP_ECOLX |       0.1190 |             N/A |               No | False positive
+10    | sp|A9MU47|FLIT_SALPB |       0.1213 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A5UG81|KDKA_HAEIG |       0.0582 |             N/A |               No | False positive
+2     | sp|P44033|Y665_HAEIN |       0.0636 |             N/A |               No | False positive
+3     | sp|P14181|LICA2_HAEIF |       0.0650 |             N/A |               No | False positive
+4     | sp|Q8EKA0|SELU_SHEON |       0.0756 |             N/A |               No | False positive
+5     | sp|B2K7I7|RAVA_YERPB |       0.0786 |             N/A |               No | False positive
+6     | sp|Q12SQ2|SELU_SHEDO |       0.0811 |             N/A |               No | False positive
+7     | sp|A3DA85|SELU_SHEB5 |       0.0844 |             N/A |               No | False positive
+8     | sp|Q4QLU9|RLMC_HAEI8 |       0.0847 |             N/A |               No | False positive
+9     | sp|P24362|KRB2_VACCW |       0.0873 |             N/A |               No | False positive
+10    | sp|C1EQQ8|MTNK_BACC3 |       0.0878 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A5UG81|KDKA_HAEIG |       0.0582 |             N/A |               No | False positive
+2     | sp|P14181|LICA2_HAEIF |       0.0650 |             N/A |               No | False positive
+3     | sp|Q8EKA0|SELU_SHEON |       0.0756 |             N/A |               No | False positive
+4     | sp|B2K7I7|RAVA_YERPB |       0.0786 |             N/A |               No | False positive
+5     | sp|Q12SQ2|SELU_SHEDO |       0.0811 |             N/A |               No | False positive
+6     | sp|A3DA85|SELU_SHEB5 |       0.0844 |             N/A |               No | False positive
+7     | sp|Q8EJX6|SELO_SHEON |       0.0847 |             N/A |               No | False positive
+8     | sp|A1RPL0|SELO_SHESW |       0.0870 |             N/A |               No | False positive
+9     | sp|C1EQQ8|MTNK_BACC3 |       0.0878 |             N/A |               No | False positive
+10    | sp|A0L1Z0|SELO_SHESA |       0.0886 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A5UG81|KDKA_HAEIG |       0.0582 |             N/A |               No | False positive
+2     | sp|P44033|Y665_HAEIN |       0.0636 |             N/A |               No | False positive
+3     | sp|P14181|LICA2_HAEIF |       0.0650 |             N/A |               No | False positive
+4     | sp|Q8EKA0|SELU_SHEON |       0.0756 |             N/A |               No | False positive
+5     | sp|Q12SQ2|SELU_SHEDO |       0.0811 |             N/A |               No | False positive
+6     | sp|A1SW96|MNMC_PSYIN |       0.0826 |             N/A |               No | False positive
+7     | sp|A3DA85|SELU_SHEB5 |       0.0844 |             N/A |               No | False positive
+8     | sp|Q4QLU9|RLMC_HAEI8 |       0.0847 |             N/A |               No | False positive
+9     | sp|P24362|KRB2_VACCW |       0.0873 |             N/A |               No | False positive
+10    | sp|P47448|UVRC_MYCGE |       0.0875 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A1SW96|MNMC_PSYIN |       0.0804 |             N/A |               No | False positive
+2     | sp|A5UG81|KDKA_HAEIG |       0.0813 |             N/A |               No | False positive
+3     | sp|P14181|LICA2_HAEIF |       0.0848 |             N/A |               No | False positive
+4     | sp|Q8EKA0|SELU_SHEON |       0.0863 |             N/A |               No | False positive
+5     | sp|B2K7I7|RAVA_YERPB |       0.0872 |             N/A |               No | False positive
+6     | sp|E1WH94|MLRA_SALTS |       0.0880 |             N/A |               No | False positive
+7     | sp|P0DMD0|RCSA_ECOLX |       0.0894 |             N/A |               No | False positive
+8     | sp|Q7VM59|MNMC_HAEDU |       0.0896 |             N/A |               No | False positive
+9     | sp|P44033|Y665_HAEIN |       0.0911 |             N/A |               No | False positive
+10    | sp|Q87PM1|KT3K_VIBPA |       0.0914 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A001
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0003 |  3454.9 |                0.00%
+Hypercube       |          0.0034 |   295.9 |               12.00%
+NeuralLSH       |          0.0038 |   259.8 |               22.00%
+IVFFlat         |          0.0071 |   141.3 |               20.00%
+IVFPQ           |          0.0124 |    80.4 |                8.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P67233|Y2239_MYCBO |       0.1571 |             N/A |               No | False positive
+2     | sp|P70775|YGGA_AERSA |       0.1991 |             N/A |               No | False positive
+3     | sp|Q9UNQ0|ABCG2_HUMAN |       0.2127 |           29.0% |               No | --
+4     | sp|Q8T5Z7|ABCA1_DICDI |       0.2332 |           22.8% |               No | --
+5     | sp|P0DJZ7|NS4_BTVBZ  |       0.2476 |             N/A |               No | --
+6     | sp|Q8MIE6|TF2LX_HYLLA |       0.2580 |             N/A |               No | --
+7     | sp|P28069|PIT1_HUMAN |       0.2707 |             N/A |               No | --
+8     | sp|A0A3Q0NBH7|PGDA_LISMG |       0.2754 |             N/A |               No | --
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q13BH6|NDVA_RHOPS |       0.0510 |           32.7% |              Yes | Confirmed close homolog
+2     | sp|Q03024|APRD_PSEAE |       0.0544 |           38.5% |              Yes | Confirmed close homolog
+3     | sp|Q20Z38|NDVA_RHOPB |       0.0590 |           23.5% |              Yes | Remote homolog candidate
+4     | sp|Q9ZEP3|CSEC_STRCO |       0.0765 |             N/A |               No | False positive
+5     | sp|A0K739|SSUB1_BURCH |       0.0798 |           35.6% |               No | False positive
+6     | sp|Q8P8W4|MSBA_XANCP |       0.0806 |           36.1% |              Yes | Confirmed close homolog
+7     | sp|P23886|CYDC_ECOLI |       0.0839 |           32.1% |              Yes | Confirmed close homolog
+8     | sp|Q9NP58|ABCB6_HUMAN |       0.0880 |           27.6% |              Yes | Remote homolog candidate
+9     | sp|P9WHR1|RIP3_MYCTU |       0.0943 |             N/A |               No | False positive
+10    | sp|P9WHR0|RIP3_MYCTO |       0.0943 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P9WQJ3|FATRP_MYCTU |       0.0448 |           25.3% |              Yes | Remote homolog candidate
+2     | sp|Q13BH6|NDVA_RHOPS |       0.0510 |           32.7% |              Yes | Confirmed close homolog
+3     | sp|Q03024|APRD_PSEAE |       0.0544 |           38.5% |              Yes | Confirmed close homolog
+4     | sp|A0K739|SSUB1_BURCH |       0.0798 |           35.6% |               No | False positive
+5     | sp|Q51719|YCOBA_PROFR |       0.0804 |           30.2% |               No | False positive
+6     | sp|Q8P8W4|MSBA_XANCP |       0.0806 |           36.1% |              Yes | Confirmed close homolog
+7     | sp|P23886|CYDC_ECOLI |       0.0839 |           32.1% |              Yes | Confirmed close homolog
+8     | sp|Q21BF6|MODC_RHOPB |       0.0861 |           32.8% |               No | False positive
+9     | sp|O70595|ABCB6_RAT  |       0.0869 |           27.5% |              Yes | Remote homolog candidate
+10    | sp|Q9NP58|ABCB6_HUMAN |       0.0880 |           27.6% |              Yes | Remote homolog candidate
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P9WQJ3|FATRP_MYCTU |       0.0448 |           25.3% |              Yes | Remote homolog candidate
+2     | sp|Q13BH6|NDVA_RHOPS |       0.0510 |           32.7% |              Yes | Confirmed close homolog
+3     | sp|Q03024|APRD_PSEAE |       0.0544 |           38.5% |              Yes | Confirmed close homolog
+4     | sp|Q20Z38|NDVA_RHOPB |       0.0590 |           23.5% |              Yes | Remote homolog candidate
+5     | sp|Q9ZEP3|CSEC_STRCO |       0.0765 |             N/A |               No | False positive
+6     | sp|A0K739|SSUB1_BURCH |       0.0798 |           35.6% |               No | False positive
+7     | sp|Q51719|YCOBA_PROFR |       0.0804 |           30.2% |               No | False positive
+8     | sp|Q8P8W4|MSBA_XANCP |       0.0806 |           36.1% |              Yes | Confirmed close homolog
+9     | sp|Q3JSR6|SSUB_BURP1 |       0.0828 |           37.1% |               No | False positive
+10    | sp|P23886|CYDC_ECOLI |       0.0839 |           32.1% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q9ZEP3|CSEC_STRCO |       0.0822 |             N/A |               No | False positive
+2     | sp|Q03024|APRD_PSEAE |       0.0867 |           38.5% |              Yes | Confirmed close homolog
+3     | sp|A6W3V7|RECF_KINRD |       0.0897 |             N/A |               No | False positive
+4     | sp|D3KU66|ASMT_MOUSE |       0.0898 |             N/A |               No | False positive
+5     | sp|Q13BH6|NDVA_RHOPS |       0.0900 |           32.7% |              Yes | Confirmed close homolog
+6     | sp|P9WQJ3|FATRP_MYCTU |       0.0900 |           25.3% |              Yes | Remote homolog candidate
+7     | sp|C5C246|MSHD_BEUC1 |       0.0901 |             N/A |               No | False positive
+8     | sp|P9WGK2|DEVS_MYCTO |       0.0907 |             N/A |               No | False positive
+9     | sp|A8M5I9|FBID_SALAI |       0.0908 |             N/A |               No | False positive
+10    | sp|B8J6V6|CINAL_ANAD2 |       0.0909 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A002
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0002 |  4696.9 |                0.00%
+Hypercube       |          0.0018 |   559.4 |               38.00%
+NeuralLSH       |          0.0048 |   208.5 |               28.00%
+IVFFlat         |          0.0067 |   148.2 |               24.00%
+IVFPQ           |          0.0083 |   120.1 |               14.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q795K2|YVFT_BACSU |       0.2317 |             N/A |               No | --
+2     | sp|P07859|XYLS_PSEPU |       0.2324 |             N/A |               No | --
+3     | sp|P81912|OR23A_DROME |       0.2449 |             N/A |               No | --
+4     | sp|Q6P9Z6|TACD2_RAT  |       0.2659 |             N/A |               No | --
+5     | sp|P0DJZ7|NS4_BTVBZ  |       0.2798 |             N/A |               No | --
+6     | sp|Q8MIE6|TF2LX_HYLLA |       0.2941 |             N/A |               No | --
+7     | sp|P28069|PIT1_HUMAN |       0.3037 |             N/A |               No | --
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q13BH6|NDVA_RHOPS |       0.0557 |           29.2% |              Yes | Remote homolog candidate
+2     | sp|Q03024|APRD_PSEAE |       0.0601 |           31.3% |              Yes | Confirmed close homolog
+3     | sp|Q20Z38|NDVA_RHOPB |       0.0638 |           28.3% |              Yes | Remote homolog candidate
+4     | sp|P23886|CYDC_ECOLI |       0.0834 |           27.8% |              Yes | Remote homolog candidate
+5     | sp|Q8P8W4|MSBA_XANCP |       0.0835 |           27.8% |              Yes | Remote homolog candidate
+6     | sp|Q82MV1|SSUB1_STRAW |       0.0889 |           29.5% |               No | False positive
+7     | sp|Q28433|TAP1_GORGO |       0.0890 |           27.4% |              Yes | Remote homolog candidate
+8     | sp|Q2J3T0|HMUV_RHOP2 |       0.1044 |           30.8% |               No | False positive
+9     | sp|Q13RD3|SSUB2_PARXL |       0.1084 |           30.7% |               No | False positive
+10    | sp|Q2T751|TAUB_BURTA |       0.1093 |           29.6% |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P9WQJ3|FATRP_MYCTU |       0.0482 |           27.7% |              Yes | Remote homolog candidate
+2     | sp|Q13BH6|NDVA_RHOPS |       0.0557 |           29.2% |              Yes | Remote homolog candidate
+3     | sp|Q03024|APRD_PSEAE |       0.0601 |           31.3% |              Yes | Confirmed close homolog
+4     | sp|P23886|CYDC_ECOLI |       0.0834 |           27.8% |              Yes | Remote homolog candidate
+5     | sp|Q8P8W4|MSBA_XANCP |       0.0835 |           27.8% |              Yes | Remote homolog candidate
+6     | sp|Q51719|YCOBA_PROFR |       0.0872 |           30.9% |               No | False positive
+7     | sp|Q82MV1|SSUB1_STRAW |       0.0889 |           29.5% |               No | False positive
+8     | sp|Q28433|TAP1_GORGO |       0.0890 |           27.4% |              Yes | Remote homolog candidate
+9     | sp|A0K739|SSUB1_BURCH |       0.0915 |           32.9% |               No | False positive
+10    | sp|O70595|ABCB6_RAT  |       0.0939 |           31.9% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P9WQJ3|FATRP_MYCTU |       0.0482 |           27.7% |              Yes | Remote homolog candidate
+2     | sp|Q13BH6|NDVA_RHOPS |       0.0557 |           29.2% |              Yes | Remote homolog candidate
+3     | sp|Q03024|APRD_PSEAE |       0.0601 |           31.3% |              Yes | Confirmed close homolog
+4     | sp|Q20Z38|NDVA_RHOPB |       0.0638 |           28.3% |              Yes | Remote homolog candidate
+5     | sp|P23886|CYDC_ECOLI |       0.0834 |           27.8% |              Yes | Remote homolog candidate
+6     | sp|Q8P8W4|MSBA_XANCP |       0.0835 |           27.8% |              Yes | Remote homolog candidate
+7     | sp|Q51719|YCOBA_PROFR |       0.0872 |           30.9% |               No | False positive
+8     | sp|Q82MV1|SSUB1_STRAW |       0.0889 |           29.5% |               No | False positive
+9     | sp|Q28433|TAP1_GORGO |       0.0890 |           27.4% |              Yes | Remote homolog candidate
+10    | sp|A0K739|SSUB1_BURCH |       0.0915 |           32.9% |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q03024|APRD_PSEAE |       0.0939 |           31.3% |              Yes | Confirmed close homolog
+2     | sp|P9WQJ3|FATRP_MYCTU |       0.0961 |           27.7% |              Yes | Remote homolog candidate
+3     | sp|Q13BH6|NDVA_RHOPS |       0.0961 |           29.2% |              Yes | Remote homolog candidate
+4     | sp|Q82G92|MSHA_STRAW |       0.1004 |             N/A |               No | False positive
+5     | sp|D1BZ82|MSHA_XYLCX |       0.1004 |             N/A |               No | False positive
+6     | sp|C7MSY6|MSHA_SACVD |       0.1004 |             N/A |               No | False positive
+7     | sp|Q20Z38|NDVA_RHOPB |       0.1006 |           28.3% |              Yes | Remote homolog candidate
+8     | sp|Q51719|YCOBA_PROFR |       0.1013 |           30.9% |               No | False positive
+9     | sp|A6W3V7|RECF_KINRD |       0.1019 |             N/A |               No | False positive
+10    | sp|P64708|MSHA_MYCBO |       0.1032 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009HL96
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0001 |  6932.7 |                0.00%
+Hypercube       |          0.0018 |   565.1 |               40.00%
+NeuralLSH       |          0.0041 |   244.2 |               70.00%
+IVFFlat         |          0.0047 |   214.9 |               62.00%
+IVFPQ           |          0.0076 |   131.3 |               70.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+No results found.
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q5HI09|GRAR_STAAC |       0.0162 |           26.1% |              Yes | Remote homolog candidate
+2     | sp|P33112|SPAR_BACIU |       0.0163 |           30.8% |              Yes | Confirmed close homolog
+3     | sp|Q99VW2|GRAR_STAAN |       0.0172 |           26.1% |              Yes | Remote homolog candidate
+4     | sp|Q8CQ37|GRAR_STAES |       0.0180 |           27.9% |              Yes | Remote homolog candidate
+5     | sp|Q99RR6|HSSR_STAAM |       0.0224 |           31.3% |              Yes | Confirmed close homolog
+6     | sp|P28257|YCF27_GALSU |       0.0241 |           32.8% |              Yes | Confirmed close homolog
+7     | sp|Q9AE24|RPRY_BACFR |       0.0241 |           27.6% |              Yes | Remote homolog candidate
+8     | sp|P0CAW8|CTRA_CAUVC |       0.0245 |           31.4% |              Yes | Confirmed close homolog
+9     | sp|A6WZ81|CTRA_BRUA4 |       0.0283 |           33.2% |              Yes | Confirmed close homolog
+10    | sp|P45189|PHOB_HAEIN |       0.0311 |           34.2% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q5HI09|GRAR_STAAC |       0.0162 |           26.1% |              Yes | Remote homolog candidate
+2     | sp|P33112|SPAR_BACIU |       0.0163 |           30.8% |              Yes | Confirmed close homolog
+3     | sp|Q99VW2|GRAR_STAAN |       0.0172 |           26.1% |              Yes | Remote homolog candidate
+4     | sp|Q8CQ37|GRAR_STAES |       0.0180 |           27.9% |              Yes | Remote homolog candidate
+5     | sp|Q99RR6|HSSR_STAAM |       0.0224 |           31.3% |              Yes | Confirmed close homolog
+6     | sp|P28257|YCF27_GALSU |       0.0241 |           32.8% |              Yes | Confirmed close homolog
+7     | sp|Q9AE24|RPRY_BACFR |       0.0241 |           27.6% |              Yes | Remote homolog candidate
+8     | sp|P0CAW8|CTRA_CAUVC |       0.0245 |           31.4% |              Yes | Confirmed close homolog
+9     | sp|A6WZ81|CTRA_BRUA4 |       0.0283 |           33.2% |              Yes | Confirmed close homolog
+10    | sp|P45189|PHOB_HAEIN |       0.0311 |           34.2% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q5HI09|GRAR_STAAC |       0.0162 |           26.1% |              Yes | Remote homolog candidate
+2     | sp|P33112|SPAR_BACIU |       0.0163 |           30.8% |              Yes | Confirmed close homolog
+3     | sp|Q99VW2|GRAR_STAAN |       0.0172 |           26.1% |              Yes | Remote homolog candidate
+4     | sp|Q8CQ37|GRAR_STAES |       0.0180 |           27.9% |              Yes | Remote homolog candidate
+5     | sp|Q99RR6|HSSR_STAAM |       0.0224 |           31.3% |              Yes | Confirmed close homolog
+6     | sp|P28257|YCF27_GALSU |       0.0241 |           32.8% |              Yes | Confirmed close homolog
+7     | sp|Q9AE24|RPRY_BACFR |       0.0241 |           27.6% |              Yes | Remote homolog candidate
+8     | sp|P0CAW8|CTRA_CAUVC |       0.0245 |           31.4% |              Yes | Confirmed close homolog
+9     | sp|A6WZ81|CTRA_BRUA4 |       0.0283 |           33.2% |              Yes | Confirmed close homolog
+10    | sp|P45189|PHOB_HAEIN |       0.0311 |           34.2% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q2FH23|ARLR_STAA3 |       0.0333 |           35.1% |              Yes | Confirmed close homolog
+2     | sp|Q99VW2|GRAR_STAAN |       0.0333 |           26.1% |              Yes | Remote homolog candidate
+3     | sp|P0C000|ARLR_STAAM |       0.0333 |           35.1% |              Yes | Confirmed close homolog
+4     | sp|Q5HPC3|ARLR_STAEQ |       0.0333 |           36.8% |              Yes | Confirmed close homolog
+5     | sp|Q5HI09|GRAR_STAAC |       0.0333 |           26.1% |              Yes | Remote homolog candidate
+6     | sp|P28257|YCF27_GALSU |       0.0336 |           32.8% |              Yes | Confirmed close homolog
+7     | sp|Q9AE24|RPRY_BACFR |       0.0344 |           27.6% |              Yes | Remote homolog candidate
+8     | sp|P0CAW8|CTRA_CAUVC |       0.0344 |           31.4% |              Yes | Confirmed close homolog
+9     | sp|Q99RR6|HSSR_STAAM |       0.0344 |           31.3% |              Yes | Confirmed close homolog
+10    | sp|P33112|SPAR_BACIU |       0.0344 |           30.8% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009HLV9
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0003 |  3480.8 |               14.00%
+Hypercube       |          0.0037 |   268.0 |               30.00%
+NeuralLSH       |          0.0044 |   229.4 |               36.00%
+IVFFlat         |          0.0078 |   128.4 |               36.00%
+IVFPQ           |          0.0113 |    88.8 |               18.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P28787|NTRC_PROHU |       0.0099 |           62.5% |              Yes | Confirmed close homolog
+2     | sp|O87455|LUXO_VIBC3 |       0.0234 |           39.6% |              Yes | Confirmed close homolog
+3     | sp|Q3K999|SFNR_PSEPF |       0.0255 |           37.7% |              Yes | Confirmed close homolog
+4     | sp|A1KU52|RUVB_NEIMF |       0.0280 |             N/A |               No | False positive
+5     | sp|P37931|HRPS_PSESY |       0.0296 |           41.6% |              Yes | Confirmed close homolog
+6     | sp|B4T3B0|NORR_SALNS |       0.0309 |           38.4% |              Yes | Confirmed close homolog
+7     | sp|B4TT16|NORR_SALSV |       0.0315 |           38.1% |              Yes | Confirmed close homolog
+8     | sp|A4STH5|NORR_AERS4 |       0.0396 |           39.4% |              Yes | Confirmed close homolog
+9     | sp|Q3AYH5|DNAA_SYNS9 |       0.0401 |             N/A |               No | False positive
+10    | sp|B0CDM2|DNAA_ACAM1 |       0.0417 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|O87455|LUXO_VIBC3 |       0.0234 |           39.6% |              Yes | Confirmed close homolog
+2     | sp|P36219|WTSA_PANSE |       0.0248 |           40.9% |              Yes | Confirmed close homolog
+3     | sp|Q3K999|SFNR_PSEPF |       0.0255 |           37.7% |              Yes | Confirmed close homolog
+4     | sp|A1KU52|RUVB_NEIMF |       0.0280 |             N/A |               No | False positive
+5     | sp|P59402|NORR_SHIFL |       0.0293 |           40.3% |              Yes | Confirmed close homolog
+6     | sp|P37931|HRPS_PSESY |       0.0296 |           41.6% |              Yes | Confirmed close homolog
+7     | sp|A8A3I6|NORR_ECOHS |       0.0298 |           38.2% |              Yes | Confirmed close homolog
+8     | sp|Q8EEF3|RUVB_SHEON |       0.0300 |             N/A |               No | False positive
+9     | sp|B6I695|NORR_ECOSE |       0.0304 |           41.0% |              Yes | Confirmed close homolog
+10    | sp|B7N6T9|NORR_ECOLU |       0.0305 |           45.5% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P28787|NTRC_PROHU |       0.0099 |           62.5% |              Yes | Confirmed close homolog
+2     | sp|O87455|LUXO_VIBC3 |       0.0234 |           39.6% |              Yes | Confirmed close homolog
+3     | sp|Q06065|ATOC_ECOLI |       0.0245 |           41.3% |              Yes | Confirmed close homolog
+4     | sp|Q5E3W8|NORR_ALIF1 |       0.0246 |           44.1% |              Yes | Confirmed close homolog
+5     | sp|P36219|WTSA_PANSE |       0.0248 |           40.9% |              Yes | Confirmed close homolog
+6     | sp|Q3K999|SFNR_PSEPF |       0.0255 |           37.7% |              Yes | Confirmed close homolog
+7     | sp|A1KU52|RUVB_NEIMF |       0.0280 |             N/A |               No | False positive
+8     | sp|P23747|ALGB_PSEAE |       0.0283 |           40.0% |              Yes | Confirmed close homolog
+9     | sp|P59402|NORR_SHIFL |       0.0293 |           40.3% |              Yes | Confirmed close homolog
+10    | sp|P37931|HRPS_PSESY |       0.0296 |           41.6% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P28787|NTRC_PROHU |       0.0099 |           62.5% |              Yes | Confirmed close homolog
+2     | sp|O87455|LUXO_VIBC3 |       0.0234 |           39.6% |              Yes | Confirmed close homolog
+3     | sp|Q06065|ATOC_ECOLI |       0.0245 |           41.3% |              Yes | Confirmed close homolog
+4     | sp|Q5E3W8|NORR_ALIF1 |       0.0246 |           44.1% |              Yes | Confirmed close homolog
+5     | sp|P36219|WTSA_PANSE |       0.0248 |           40.9% |              Yes | Confirmed close homolog
+6     | sp|Q3K999|SFNR_PSEPF |       0.0255 |           37.7% |              Yes | Confirmed close homolog
+7     | sp|A1KU52|RUVB_NEIMF |       0.0280 |             N/A |               No | False positive
+8     | sp|P23747|ALGB_PSEAE |       0.0283 |           40.0% |              Yes | Confirmed close homolog
+9     | sp|P59402|NORR_SHIFL |       0.0293 |           40.3% |              Yes | Confirmed close homolog
+10    | sp|P37931|HRPS_PSESY |       0.0296 |           41.6% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|B0JY77|RUVB_MICAN |       0.0313 |             N/A |               No | False positive
+2     | sp|Q03YJ6|RUVB_LEUMM |       0.0317 |             N/A |               No | False positive
+3     | sp|Q15RN6|RUVB_PSEA6 |       0.0322 |             N/A |               No | False positive
+4     | sp|P0DF50|RUVB_STRP3 |       0.0322 |             N/A |               No | False positive
+5     | sp|P36219|WTSA_PANSE |       0.0324 |           40.9% |              Yes | Confirmed close homolog
+6     | sp|Q83BE0|RUVB_COXBU |       0.0324 |             N/A |               No | False positive
+7     | sp|P28787|NTRC_PROHU |       0.0329 |           62.5% |              Yes | Confirmed close homolog
+8     | sp|Q9KDI8|RUVB_HALH5 |       0.0330 |             N/A |               No | False positive
+9     | sp|Q92BI2|RUVB_LISIN |       0.0330 |             N/A |               No | False positive
+10    | sp|Q88V03|RUVB_LACPL |       0.0330 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009HN45
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0011 |   939.4 |               25.71%
+Hypercube       |          0.0024 |   417.0 |               17.14%
+NeuralLSH       |          0.0048 |   209.1 |               25.71%
+IVFFlat         |          0.0105 |    95.2 |               25.71%
+IVFPQ           |          0.0165 |    60.7 |                5.71%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A6QKD8|SECA2_STAAE |       0.0102 |             N/A |               No | False positive
+2     | sp|A7MSB2|RAPA_VIBC1 |       0.0103 |           36.4% |              Yes | Confirmed close homolog
+3     | sp|Q3K063|SECA2_STRA1 |       0.0115 |             N/A |               No | False positive
+4     | sp|P52126|ABPB_ECOLI |       0.0133 |             N/A |               No | False positive
+5     | sp|Q0HMR2|RAPA_SHESM |       0.0136 |           23.4% |              Yes | Remote homolog candidate
+6     | sp|Q821L5|SECA_CHLCV |       0.0137 |             N/A |               No | False positive
+7     | sp|Q0HR19|RAPA_SHESR |       0.0137 |           23.7% |              Yes | Remote homolog candidate
+8     | sp|Q5X0E6|UVRB_LEGPL |       0.0148 |             N/A |               No | False positive
+9     | sp|A1A7A6|RAPA_ECOK1 |       0.0156 |           38.1% |              Yes | Confirmed close homolog
+10    | sp|A7ZW09|RAPA_ECOHS |       0.0159 |           38.1% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A6QKD8|SECA2_STAAE |       0.0102 |             N/A |               No | False positive
+2     | sp|Q9ZDW2|UVRB_RICPR |       0.0117 |             N/A |               No | False positive
+3     | sp|Q1MQP3|SECA_LAWIP |       0.0118 |             N/A |               No | False positive
+4     | sp|Q7VJC6|SECA_HELHP |       0.0128 |             N/A |               No | False positive
+5     | sp|B0BT63|RAPA_ACTPJ |       0.0129 |           33.6% |              Yes | Confirmed close homolog
+6     | sp|Q92H92|SECA_RICCN |       0.0132 |             N/A |               No | False positive
+7     | sp|P52126|ABPB_ECOLI |       0.0133 |             N/A |               No | False positive
+8     | sp|Q0HMR2|RAPA_SHESM |       0.0136 |           23.4% |              Yes | Remote homolog candidate
+9     | sp|Q99ZA5|UVRB_STRP1 |       0.0136 |             N/A |               No | False positive
+10    | sp|Q1JBD1|UVRB_STRPB |       0.0137 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A6QKD8|SECA2_STAAE |       0.0102 |             N/A |               No | False positive
+2     | sp|A7MSB2|RAPA_VIBC1 |       0.0103 |           36.4% |              Yes | Confirmed close homolog
+3     | sp|Q3K063|SECA2_STRA1 |       0.0115 |             N/A |               No | False positive
+4     | sp|Q9ZDW2|UVRB_RICPR |       0.0117 |             N/A |               No | False positive
+5     | sp|Q1MQP3|SECA_LAWIP |       0.0118 |             N/A |               No | False positive
+6     | sp|Q7VJC6|SECA_HELHP |       0.0128 |             N/A |               No | False positive
+7     | sp|B0BT63|RAPA_ACTPJ |       0.0129 |           33.6% |              Yes | Confirmed close homolog
+8     | sp|Q92H92|SECA_RICCN |       0.0132 |             N/A |               No | False positive
+9     | sp|P52126|ABPB_ECOLI |       0.0133 |             N/A |               No | False positive
+10    | sp|Q0HMR2|RAPA_SHESM |       0.0136 |           23.4% |              Yes | Remote homolog candidate
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A6QKD8|SECA2_STAAE |       0.0102 |             N/A |               No | False positive
+2     | sp|A7MSB2|RAPA_VIBC1 |       0.0103 |           36.4% |              Yes | Confirmed close homolog
+3     | sp|Q3K063|SECA2_STRA1 |       0.0115 |             N/A |               No | False positive
+4     | sp|Q9ZDW2|UVRB_RICPR |       0.0117 |             N/A |               No | False positive
+5     | sp|Q1MQP3|SECA_LAWIP |       0.0118 |             N/A |               No | False positive
+6     | sp|Q7VJC6|SECA_HELHP |       0.0128 |             N/A |               No | False positive
+7     | sp|B0BT63|RAPA_ACTPJ |       0.0129 |           33.6% |              Yes | Confirmed close homolog
+8     | sp|Q92H92|SECA_RICCN |       0.0132 |             N/A |               No | False positive
+9     | sp|P52126|ABPB_ECOLI |       0.0133 |             N/A |               No | False positive
+10    | sp|Q0HMR2|RAPA_SHESM |       0.0136 |           23.4% |              Yes | Remote homolog candidate
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A7MSB2|RAPA_VIBC1 |       0.0163 |           36.4% |              Yes | Confirmed close homolog
+2     | sp|Q9ZKA0|UVRB_HELPJ |       0.0166 |             N/A |               No | False positive
+3     | sp|Q03AL7|UVRB_LACP3 |       0.0167 |             N/A |               No | False positive
+4     | sp|B1IC35|UVRB_STRPI |       0.0170 |             N/A |               No | False positive
+5     | sp|C0MBD7|UVRB_STRE4 |       0.0170 |             N/A |               No | False positive
+6     | sp|A3CNJ9|UVRB_STRSV |       0.0170 |             N/A |               No | False positive
+7     | sp|Q54986|UVRB_STRPN |       0.0170 |             N/A |               No | False positive
+8     | sp|Q6GIN3|UVRB_STAAR |       0.0173 |             N/A |               No | False positive
+9     | sp|Q49VV6|UVRB_STAS1 |       0.0173 |             N/A |               No | False positive
+10    | sp|Q5HHR0|UVRB_STAAC |       0.0173 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009HQC9
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0013 |   751.0 |               61.11%
+Hypercube       |          0.0031 |   324.0 |               38.89%
+NeuralLSH       |          0.0057 |   175.4 |               66.67%
+IVFFlat         |          0.0138 |    72.2 |               66.67%
+IVFPQ           |          0.0156 |    64.0 |               61.11%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q0HR19|RAPA_SHESR |       0.0057 |           44.5% |              Yes | Confirmed close homolog
+2     | sp|Q0HMR2|RAPA_SHESM |       0.0058 |           44.3% |              Yes | Confirmed close homolog
+3     | sp|A0KGL5|RAPA_AERHH |       0.0060 |           45.2% |              Yes | Confirmed close homolog
+4     | sp|A1A7A6|RAPA_ECOK1 |       0.0073 |           42.2% |              Yes | Confirmed close homolog
+5     | sp|A7ZW09|RAPA_ECOHS |       0.0074 |           42.3% |              Yes | Confirmed close homolog
+6     | sp|B0BT63|RAPA_ACTPJ |       0.0075 |           40.4% |              Yes | Confirmed close homolog
+7     | sp|Q48LP5|RAPA_PSE14 |       0.0082 |           44.1% |              Yes | Confirmed close homolog
+8     | sp|B5FI41|RAPA_SALDC |       0.0082 |           42.3% |              Yes | Confirmed close homolog
+9     | sp|Q5PDF0|RAPA_SALPA |       0.0083 |           42.3% |              Yes | Confirmed close homolog
+10    | sp|Q3KGV8|RAPA_PSEPF |       0.0099 |           45.4% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A0KGL5|RAPA_AERHH |       0.0060 |           45.2% |              Yes | Confirmed close homolog
+2     | sp|A1A7A6|RAPA_ECOK1 |       0.0073 |           42.2% |              Yes | Confirmed close homolog
+3     | sp|A7ZW09|RAPA_ECOHS |       0.0074 |           42.3% |              Yes | Confirmed close homolog
+4     | sp|A7MSB2|RAPA_VIBC1 |       0.0076 |           44.0% |              Yes | Confirmed close homolog
+5     | sp|Q48LP5|RAPA_PSE14 |       0.0082 |           44.1% |              Yes | Confirmed close homolog
+6     | sp|Q3KGV8|RAPA_PSEPF |       0.0099 |           45.4% |              Yes | Confirmed close homolog
+7     | sp|Q9HYT6|RAPA_PSEAE |       0.0121 |           46.4% |              Yes | Confirmed close homolog
+8     | sp|C5BEJ2|UVRB_EDWI9 |       0.0192 |             N/A |               No | False positive
+9     | sp|Q3K063|SECA2_STRA1 |       0.0204 |             N/A |               No | False positive
+10    | sp|Q57RF9|UVRB_SALCH |       0.0212 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q0HR19|RAPA_SHESR |       0.0057 |           44.5% |              Yes | Confirmed close homolog
+2     | sp|Q0HMR2|RAPA_SHESM |       0.0058 |           44.3% |              Yes | Confirmed close homolog
+3     | sp|A0KGL5|RAPA_AERHH |       0.0060 |           45.2% |              Yes | Confirmed close homolog
+4     | sp|A1A7A6|RAPA_ECOK1 |       0.0073 |           42.2% |              Yes | Confirmed close homolog
+5     | sp|A7ZW09|RAPA_ECOHS |       0.0074 |           42.3% |              Yes | Confirmed close homolog
+6     | sp|B0BT63|RAPA_ACTPJ |       0.0075 |           40.4% |              Yes | Confirmed close homolog
+7     | sp|A7MSB2|RAPA_VIBC1 |       0.0076 |           44.0% |              Yes | Confirmed close homolog
+8     | sp|Q48LP5|RAPA_PSE14 |       0.0082 |           44.1% |              Yes | Confirmed close homolog
+9     | sp|B5FI41|RAPA_SALDC |       0.0082 |           42.3% |              Yes | Confirmed close homolog
+10    | sp|Q5PDF0|RAPA_SALPA |       0.0083 |           42.3% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q0HR19|RAPA_SHESR |       0.0057 |           44.5% |              Yes | Confirmed close homolog
+2     | sp|Q0HMR2|RAPA_SHESM |       0.0058 |           44.3% |              Yes | Confirmed close homolog
+3     | sp|A0KGL5|RAPA_AERHH |       0.0060 |           45.2% |              Yes | Confirmed close homolog
+4     | sp|A1A7A6|RAPA_ECOK1 |       0.0073 |           42.2% |              Yes | Confirmed close homolog
+5     | sp|A7ZW09|RAPA_ECOHS |       0.0074 |           42.3% |              Yes | Confirmed close homolog
+6     | sp|B0BT63|RAPA_ACTPJ |       0.0075 |           40.4% |              Yes | Confirmed close homolog
+7     | sp|A7MSB2|RAPA_VIBC1 |       0.0076 |           44.0% |              Yes | Confirmed close homolog
+8     | sp|Q48LP5|RAPA_PSE14 |       0.0082 |           44.1% |              Yes | Confirmed close homolog
+9     | sp|B5FI41|RAPA_SALDC |       0.0082 |           42.3% |              Yes | Confirmed close homolog
+10    | sp|Q5PDF0|RAPA_SALPA |       0.0083 |           42.3% |              Yes | Confirmed close homolog
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A7ZW09|RAPA_ECOHS |       0.0237 |           42.3% |              Yes | Confirmed close homolog
+2     | sp|A1A7A6|RAPA_ECOK1 |       0.0237 |           42.2% |              Yes | Confirmed close homolog
+3     | sp|Q0HR19|RAPA_SHESR |       0.0238 |           44.5% |              Yes | Confirmed close homolog
+4     | sp|B0BT63|RAPA_ACTPJ |       0.0239 |           40.4% |              Yes | Confirmed close homolog
+5     | sp|Q0HMR2|RAPA_SHESM |       0.0239 |           44.3% |              Yes | Confirmed close homolog
+6     | sp|A7MSB2|RAPA_VIBC1 |       0.0242 |           44.0% |              Yes | Confirmed close homolog
+7     | sp|A0KGL5|RAPA_AERHH |       0.0251 |           45.2% |              Yes | Confirmed close homolog
+8     | sp|B5FI41|RAPA_SALDC |       0.0262 |           42.3% |              Yes | Confirmed close homolog
+9     | sp|Q5PDF0|RAPA_SALPA |       0.0262 |           42.3% |              Yes | Confirmed close homolog
+10    | sp|Q3K063|SECA2_STRA1 |       0.0266 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009HPM0
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0008 |  1245.3 |                4.76%
+NeuralLSH       |          0.0039 |   255.5 |               14.29%
+IVFFlat         |          0.0114 |    87.8 |                9.52%
+IVFPQ           |          0.0122 |    81.9 |                0.00%
+Hypercube       |          0.0262 |    38.2 |                9.52%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q612F5|PCCA_CAEBR |       0.0376 |           40.7% |              Yes | Confirmed close homolog
+2     | sp|A8GKD1|G6PI_SERP5 |       0.0498 |             N/A |               No | False positive
+3     | sp|Q88XP4|Y1151_LACPL |       0.0513 |             N/A |               No | False positive
+4     | sp|Q7MLM1|HCP_VIBVY  |       0.0518 |             N/A |               No | False positive
+5     | sp|Q9CMQ7|TRUB_PASMU |       0.0547 |             N/A |               No | False positive
+6     | sp|A1SZR6|PYRB_PSYIN |       0.0550 |             N/A |               No | False positive
+7     | sp|Q7VP87|RSMC_HAEDU |       0.0562 |             N/A |               No | False positive
+8     | sp|B8F815|TRPD_GLAP5 |       0.0579 |             N/A |               No | False positive
+9     | sp|A4TJ19|ARAA_YERPP |       0.0579 |             N/A |               No | False positive
+10    | sp|A8GYV6|TRMA_SHEPA |       0.0580 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q9CMJ8|RIMK_PASMU |       0.0429 |             N/A |               No | False positive
+2     | sp|Q6FAM6|PURT_ACIAD |       0.0503 |             N/A |               No | False positive
+3     | sp|Q07YK6|PURT_SHEFN |       0.0520 |           26.9% |              Yes | Remote homolog candidate
+4     | sp|Q7MIG6|DXR_VIBVY  |       0.0526 |             N/A |               No | False positive
+5     | sp|Q0I064|ARGC_SHESR |       0.0528 |             N/A |               No | False positive
+6     | sp|Q08346|DNAG_HAEIN |       0.0536 |             N/A |               No | False positive
+7     | sp|B7I2C3|FMT_ACIB5  |       0.0541 |             N/A |               No | False positive
+8     | sp|P21264|PUR6_YEAST |       0.0551 |             N/A |               No | False positive
+9     | sp|Q7VKR0|UVRC_HAEDU |       0.0558 |             N/A |               No | False positive
+10    | sp|B0CD21|DXR_ACAM1  |       0.0565 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q612F5|PCCA_CAEBR |       0.0376 |           40.7% |              Yes | Confirmed close homolog
+2     | sp|Q5I0C3|MCCA_RAT   |       0.0396 |           46.8% |              Yes | Confirmed close homolog
+3     | sp|Q9CMJ8|RIMK_PASMU |       0.0429 |             N/A |               No | False positive
+4     | sp|Q12KL2|G6PI_SHEDO |       0.0430 |             N/A |               No | False positive
+5     | sp|P44440|RNB_HAEIN  |       0.0455 |             N/A |               No | False positive
+6     | sp|Q9CP74|RNB_PASMU  |       0.0467 |             N/A |               No | False positive
+7     | sp|A5F3L5|MUTL_VIBC3 |       0.0470 |             N/A |               No | False positive
+8     | sp|P57029|DNAG_NEIMB |       0.0470 |             N/A |               No | False positive
+9     | sp|P07244|PUR2_YEAST |       0.0470 |             N/A |               No | False positive
+10    | sp|A3DA85|SELU_SHEB5 |       0.0484 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A3DA85|SELU_SHEB5 |       0.0434 |             N/A |               No | False positive
+2     | sp|Q8EKA0|SELU_SHEON |       0.0438 |             N/A |               No | False positive
+3     | sp|B0VRJ4|RSMC_ACIBS |       0.0444 |             N/A |               No | False positive
+4     | sp|Q7VM59|MNMC_HAEDU |       0.0446 |             N/A |               No | False positive
+5     | sp|Q8EIL1|RSMC_SHEON |       0.0456 |             N/A |               No | False positive
+6     | sp|Q830C2|TMCAL_ENTFA |       0.0456 |             N/A |               No | False positive
+7     | sp|Q839C6|NPD_ENTFA  |       0.0458 |             N/A |               No | False positive
+8     | sp|A1SW96|MNMC_PSYIN |       0.0459 |             N/A |               No | False positive
+9     | sp|Q9CPH1|RLMC_PASMU |       0.0460 |             N/A |               No | False positive
+10    | sp|E1WH94|MLRA_SALTS |       0.0461 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q612F5|PCCA_CAEBR |       0.0376 |           40.7% |              Yes | Confirmed close homolog
+2     | sp|Q5I0C3|MCCA_RAT   |       0.0396 |           46.8% |              Yes | Confirmed close homolog
+3     | sp|Q12KL2|G6PI_SHEDO |       0.0430 |             N/A |               No | False positive
+4     | sp|P44440|RNB_HAEIN  |       0.0455 |             N/A |               No | False positive
+5     | sp|Q9CP74|RNB_PASMU  |       0.0467 |             N/A |               No | False positive
+6     | sp|Q8DXM9|GSHAB_STRA5 |       0.0469 |             N/A |               No | False positive
+7     | sp|A5F3L5|MUTL_VIBC3 |       0.0470 |             N/A |               No | False positive
+8     | sp|P07244|PUR2_YEAST |       0.0470 |             N/A |               No | False positive
+9     | sp|A3DA85|SELU_SHEB5 |       0.0484 |             N/A |               No | False positive
+10    | sp|A8GKD1|G6PI_SERP5 |       0.0498 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A009IB02
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0002 |  6657.6 |                0.00%
+NeuralLSH       |          0.0046 |   219.2 |               75.00%
+IVFFlat         |          0.0052 |   191.4 |               75.00%
+IVFPQ           |          0.0059 |   170.5 |               62.50%
+Hypercube       |          0.0523 |    19.1 |               37.50%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+No results found.
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P10802|ODP2_AZOVI |       0.0380 |           45.8% |              Yes | Confirmed close homolog
+2     | sp|P11961|ODP2_GEOSE |       0.1053 |           33.3% |              Yes | Confirmed close homolog
+3     | sp|P49786|BCCP_BACSU |       0.1062 |             N/A |               No | False positive
+4     | sp|P22439|ODPX_BOVIN |       0.1230 |           25.5% |              Yes | Remote homolog candidate
+5     | sp|P43874|BCCP_HAEIN |       0.1299 |             N/A |               No | False positive
+6     | sp|P29337|BCCP_STRMU |       0.1420 |           37.5% |              Yes | Confirmed close homolog
+7     | sp|P02904|BCCP_PROFR |       0.1496 |             N/A |               No | False positive
+8     | sp|Q06881|BCCP_NOSS1 |       0.1544 |           31.9% |              Yes | Confirmed close homolog
+9     | sp|P0ABE1|BCCP_SHIFL |       0.1574 |             N/A |               No | False positive
+10    | sp|Q68XI8|ODO2_RICTY |       0.1659 |           28.3% |              Yes | Remote homolog candidate
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P10802|ODP2_AZOVI |       0.0380 |           45.8% |              Yes | Confirmed close homolog
+2     | sp|P11961|ODP2_GEOSE |       0.1053 |           33.3% |              Yes | Confirmed close homolog
+3     | sp|Q9SQI8|ODP24_ARATH |       0.1056 |           28.8% |              Yes | Remote homolog candidate
+4     | sp|P49786|BCCP_BACSU |       0.1062 |             N/A |               No | False positive
+5     | sp|P22439|ODPX_BOVIN |       0.1230 |           25.5% |              Yes | Remote homolog candidate
+6     | sp|P43874|BCCP_HAEIN |       0.1299 |             N/A |               No | False positive
+7     | sp|P29337|BCCP_STRMU |       0.1420 |           37.5% |              Yes | Confirmed close homolog
+8     | sp|P02904|BCCP_PROFR |       0.1496 |             N/A |               No | False positive
+9     | sp|Q06881|BCCP_NOSS1 |       0.1544 |           31.9% |              Yes | Confirmed close homolog
+10    | sp|P0ABE1|BCCP_SHIFL |       0.1574 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P10802|ODP2_AZOVI |       0.1175 |           45.8% |              Yes | Confirmed close homolog
+2     | sp|P49786|BCCP_BACSU |       0.1278 |             N/A |               No | False positive
+3     | sp|P43874|BCCP_HAEIN |       0.1380 |             N/A |               No | False positive
+4     | sp|P29337|BCCP_STRMU |       0.1406 |           37.5% |              Yes | Confirmed close homolog
+5     | sp|P02904|BCCP_PROFR |       0.1446 |             N/A |               No | False positive
+6     | sp|P0ABE1|BCCP_SHIFL |       0.1468 |             N/A |               No | False positive
+7     | sp|Q9SQI8|ODP24_ARATH |       0.1483 |           28.8% |              Yes | Remote homolog candidate
+8     | sp|P11961|ODP2_GEOSE |       0.1483 |           33.3% |              Yes | Confirmed close homolog
+9     | sp|P16527|MARCS_CHICK |       0.1573 |             N/A |               No | False positive
+10    | sp|P35001|NEUM_CHICK |       0.1597 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P10802|ODP2_AZOVI |       0.0380 |           45.8% |              Yes | Confirmed close homolog
+2     | sp|P11961|ODP2_GEOSE |       0.1053 |           33.3% |              Yes | Confirmed close homolog
+3     | sp|Q9SQI8|ODP24_ARATH |       0.1056 |           28.8% |              Yes | Remote homolog candidate
+4     | sp|P49786|BCCP_BACSU |       0.1062 |             N/A |               No | False positive
+5     | sp|P0ABE1|BCCP_SHIFL |       0.1574 |             N/A |               No | False positive
+6     | sp|Q4IJH1|DBP3_GIBZE |       0.2212 |             N/A |               No | --
+7     | sp|A1JKX1|MDTA_YERE8 |       0.2246 |             N/A |               No | --
+8     | sp|Q1CK59|MDTA_YERPN |       0.2259 |             N/A |               No | --
+9     | sp|Q10168|NSP1_SCHPO |       0.2268 |             N/A |               No | --
+10    | sp|Q0CMB0|ROK1_ASPTN |       0.2303 |             N/A |               No | --
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A010Q3W2
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0010 |   980.9 |                0.00%
+NeuralLSH       |          0.0038 |   263.6 |               20.59%
+Hypercube       |          0.0097 |   103.3 |               23.53%
+IVFFlat         |          0.0099 |   100.7 |               20.59%
+IVFPQ           |          0.0152 |    65.7 |               11.76%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P0CS29|ATG18_CRYNB |       0.0345 |             N/A |               No | False positive
+2     | sp|Q9SU78|MSI5_ARATH |       0.0409 |             N/A |               No | False positive
+3     | sp|A4IGH4|WDR4_DANRE |       0.0457 |             N/A |               No | False positive
+4     | sp|O14011|PRP19_SCHPO |       0.0628 |             N/A |               No | False positive
+5     | sp|Q8AVT9|AR1AA_XENLA |       0.0691 |             N/A |               No | False positive
+6     | sp|Q4WVA5|CLP1_ASPFU |       0.0734 |             N/A |               No | False positive
+7     | sp|Q0CEZ9|CLP1_ASPTN |       0.0752 |             N/A |               No | False positive
+8     | sp|A7TKF2|EIF3B_VANPO |       0.0766 |             N/A |               No | False positive
+9     | sp|Q4PI88|EIF3F_MYCMD |       0.0767 |             N/A |               No | False positive
+10    | sp|Q9FHH2|SMAX1_ARATH |       0.0772 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|D1ZEM6|LIS12_SORMK |       0.0299 |           25.9% |               No | False positive
+2     | sp|P0CS56|CMR1_CRYNJ |       0.0321 |             N/A |               No | False positive
+3     | sp|Q2UUT4|CMR1_ASPOR |       0.0323 |             N/A |               No | False positive
+4     | sp|P0CS29|ATG18_CRYNB |       0.0345 |             N/A |               No | False positive
+5     | sp|A2QI22|YTM1_ASPNC |       0.0360 |             N/A |               No | False positive
+6     | sp|A1CXL0|YTM1_NEOFI |       0.0366 |             N/A |               No | False positive
+7     | sp|A2RAG5|ATG18_ASPNC |       0.0382 |             N/A |               No | False positive
+8     | sp|O35828|CORO7_RAT  |       0.0392 |           30.2% |               No | False positive
+9     | sp|C1GB49|LIS1_PARBD |       0.0400 |           23.6% |              Yes | Remote homolog candidate
+10    | sp|Q9P7C0|YKU5_SCHPO |       0.0406 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|D1ZEM6|LIS12_SORMK |       0.0299 |           25.9% |               No | False positive
+2     | sp|P0CS56|CMR1_CRYNJ |       0.0321 |             N/A |               No | False positive
+3     | sp|Q2UUT4|CMR1_ASPOR |       0.0323 |             N/A |               No | False positive
+4     | sp|Q9P7C0|YKU5_SCHPO |       0.0406 |             N/A |               No | False positive
+5     | sp|Q9SU78|MSI5_ARATH |       0.0409 |             N/A |               No | False positive
+6     | sp|Q9S7I8|CDC22_ARATH |       0.0411 |             N/A |               No | False positive
+7     | sp|Q9NRL3|STRN4_HUMAN |       0.0413 |           28.3% |               No | False positive
+8     | sp|Q756D0|YTM1_EREGS |       0.0423 |             N/A |               No | False positive
+9     | sp|O82266|SWA1_ARATH |       0.0437 |           26.7% |              Yes | Remote homolog candidate
+10    | sp|Q5NVM2|DC1I2_PONAB |       0.0443 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|D1ZEM6|LIS12_SORMK |       0.0299 |           25.9% |               No | False positive
+2     | sp|P0CS29|ATG18_CRYNB |       0.0345 |             N/A |               No | False positive
+3     | sp|A2QI22|YTM1_ASPNC |       0.0360 |             N/A |               No | False positive
+4     | sp|A1CXL0|YTM1_NEOFI |       0.0366 |             N/A |               No | False positive
+5     | sp|A2RAG5|ATG18_ASPNC |       0.0382 |             N/A |               No | False positive
+6     | sp|O35828|CORO7_RAT  |       0.0392 |           30.2% |               No | False positive
+7     | sp|C1GB49|LIS1_PARBD |       0.0400 |           23.6% |              Yes | Remote homolog candidate
+8     | sp|Q9P7C0|YKU5_SCHPO |       0.0406 |             N/A |               No | False positive
+9     | sp|Q9SU78|MSI5_ARATH |       0.0409 |             N/A |               No | False positive
+10    | sp|A1CBB8|ATG18_ASPCL |       0.0410 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|O35828|CORO7_RAT  |       0.0383 |           30.2% |               No | False positive
+2     | sp|Q2T9T9|FBXW9_BOVIN |       0.0407 |             N/A |               No | False positive
+3     | sp|A4IGH4|WDR4_DANRE |       0.0439 |             N/A |               No | False positive
+4     | sp|Q8R2N2|UTP4_MOUSE |       0.0441 |             N/A |               No | False positive
+5     | sp|A2QI22|YTM1_ASPNC |       0.0449 |             N/A |               No | False positive
+6     | sp|A1CXL0|YTM1_NEOFI |       0.0449 |             N/A |               No | False positive
+7     | sp|P0CS40|JIP5_CRYNJ |       0.0449 |             N/A |               No | False positive
+8     | sp|Q8AVT9|AR1AA_XENLA |       0.0449 |             N/A |               No | False positive
+9     | sp|Q756D0|YTM1_EREGS |       0.0449 |             N/A |               No | False positive
+10    | sp|O14021|PRW1_SCHPO |       0.0454 |           34.5% |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Query Protein: A0A010Q8R4
+N = 50 (size of Top-N list for Recall@N evaluation)
+
+[1] Method Comparison Summary
+----------------------------------------------------------------------
+Method          |  Time/query (s) |     QPS |             Recall@N
+----------------------------------------------------------------------
+EuclideanLSH    |          0.0004 |  2300.8 |                0.00%
+NeuralLSH       |          0.0036 |   275.1 |                0.00%
+IVFFlat         |          0.0115 |    87.2 |                0.00%
+IVFPQ           |          0.0145 |    68.9 |                0.00%
+Hypercube       |          0.0226 |    44.2 |                0.00%
+BLAST (Reference) |          0.4913 |     2.0 |              100.00%
+----------------------------------------------------------------------
+
+[2] Top-10 Neighbors per Method
+
+Method: EuclideanLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|P0CS56|CMR1_CRYNJ |       0.0325 |             N/A |               No | False positive
+2     | sp|Q5ZMV9|WDR24_CHICK |       0.0454 |             N/A |               No | False positive
+3     | sp|A2QNQ8|GRC3_ASPNC |       0.0471 |             N/A |               No | False positive
+4     | sp|Q6CCU8|MON1_YARLI |       0.0509 |             N/A |               No | False positive
+5     | sp|A0A396IUP1|DELA1_MEDTR |       0.0509 |             N/A |               No | False positive
+6     | sp|O60291|MGRN1_HUMAN |       0.0514 |             N/A |               No | False positive
+7     | sp|Q9DB43|ZFPL1_MOUSE |       0.0523 |             N/A |               No | False positive
+8     | sp|Q2U741|CCLA_ASPOR |       0.0538 |             N/A |               No | False positive
+9     | sp|F5HCK7|UL140_HCMVM |       0.0585 |             N/A |               No | False positive
+10    | sp|Q8LGI3|ARC2A_ARATH |       0.0621 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: NeuralLSH
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q652L2|HIRA_ORYSJ |       0.0320 |             N/A |               No | False positive
+2     | sp|P0CS56|CMR1_CRYNJ |       0.0325 |             N/A |               No | False positive
+3     | sp|P0CS29|ATG18_CRYNB |       0.0337 |             N/A |               No | False positive
+4     | sp|Q5NVM2|DC1I2_PONAB |       0.0380 |             N/A |               No | False positive
+5     | sp|Q6CXX3|HIR1_KLULA |       0.0387 |             N/A |               No | False positive
+6     | sp|Q2UUT4|CMR1_ASPOR |       0.0387 |             N/A |               No | False positive
+7     | sp|C3VEQ3|NCED_ONCHC |       0.0389 |             N/A |               No | False positive
+8     | sp|A1CBB8|ATG18_ASPCL |       0.0397 |             N/A |               No | False positive
+9     | sp|A2RAG5|ATG18_ASPNC |       0.0409 |             N/A |               No | False positive
+10    | sp|Q9P7C0|YKU5_SCHPO |       0.0409 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFFlat
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q9P4R5|CREC_EMENI |       0.0311 |             N/A |               No | False positive
+2     | sp|Q652L2|HIRA_ORYSJ |       0.0320 |             N/A |               No | False positive
+3     | sp|P0CS56|CMR1_CRYNJ |       0.0325 |             N/A |               No | False positive
+4     | sp|P0CS29|ATG18_CRYNB |       0.0337 |             N/A |               No | False positive
+5     | sp|A1DIN7|ATP25_NEOFI |       0.0362 |             N/A |               No | False positive
+6     | sp|Q5NVM2|DC1I2_PONAB |       0.0380 |             N/A |               No | False positive
+7     | sp|A2QGF0|NAGS_ASPNC |       0.0381 |             N/A |               No | False positive
+8     | sp|Q6CXX3|HIR1_KLULA |       0.0387 |             N/A |               No | False positive
+9     | sp|Q2UUT4|CMR1_ASPOR |       0.0387 |             N/A |               No | False positive
+10    | sp|C3VEQ3|NCED_ONCHC |       0.0389 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: IVFPQ
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|A2QGF0|NAGS_ASPNC |       0.0398 |             N/A |               No | False positive
+2     | sp|B8MJJ8|RTC5_TALSN |       0.0411 |             N/A |               No | False positive
+3     | sp|Q5B4W9|STS1_EMENI |       0.0415 |             N/A |               No | False positive
+4     | sp|A1DIN7|ATP25_NEOFI |       0.0418 |             N/A |               No | False positive
+5     | sp|C5JIS5|RTC5_BLAGS |       0.0424 |             N/A |               No | False positive
+6     | sp|P0CR59|MVP1_CRYNB |       0.0424 |             N/A |               No | False positive
+7     | sp|P0CH66|YU309_MYCMD |       0.0425 |             N/A |               No | False positive
+8     | sp|A1D3A0|NPR3_NEOFI |       0.0432 |             N/A |               No | False positive
+9     | sp|C0RYV6|RTC5_PARBP |       0.0433 |             N/A |               No | False positive
+10    | sp|A2QI73|RTC5_ASPNC |       0.0433 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+Method: Hypercube
+---------------------------------------------------------------------------------------------------
+Rank  | Neighbor ID          |  Cosine Dist |  BLAST Identity |  In BLAST Top-N? | Bio Comment
+---------------------------------------------------------------------------------------------------
+1     | sp|Q9P4R5|CREC_EMENI |       0.0311 |             N/A |               No | False positive
+2     | sp|Q652L2|HIRA_ORYSJ |       0.0320 |             N/A |               No | False positive
+3     | sp|P0CS56|CMR1_CRYNJ |       0.0325 |             N/A |               No | False positive
+4     | sp|P0CS29|ATG18_CRYNB |       0.0337 |             N/A |               No | False positive
+5     | sp|A1DIN7|ATP25_NEOFI |       0.0362 |             N/A |               No | False positive
+6     | sp|Q5NVM2|DC1I2_PONAB |       0.0380 |             N/A |               No | False positive
+7     | sp|A2QGF0|NAGS_ASPNC |       0.0381 |             N/A |               No | False positive
+8     | sp|Q6CXX3|HIR1_KLULA |       0.0387 |             N/A |               No | False positive
+9     | sp|Q2UUT4|CMR1_ASPOR |       0.0387 |             N/A |               No | False positive
+10    | sp|C3VEQ3|NCED_ONCHC |       0.0389 |             N/A |               No | False positive
+---------------------------------------------------------------------------------------------------
+
+--- Appendix: Index Build Times ---
+EuclideanLSH: 4.49 seconds
+Hypercube: 0.50 seconds
+IVFFlat: 3.53 seconds
+IVFPQ: 67.02 seconds
+NeuralLSH: 589.44 seconds
